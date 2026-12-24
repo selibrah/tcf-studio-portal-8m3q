@@ -4,7 +4,7 @@
   "batch_id": "batch_01",
   "batch_title_fr": "Lot #01 — 9 vidéos organiques TCF Canada",
   "batch_title_ar": "الدفعة #01 — 9 فيديوهات طبيعية لـ TCF Canada",
-  "updated_at": "2026-12-24T20:45:00Z",
+  "updated_at": "2026-12-24T23:45:00Z",
   "flow_account_status": "ACTIVE_ISOLATED_4A",
   "verified_site_facts": {
     "domain": "tcf-canada.net",
@@ -503,7 +503,7 @@
       "video_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
       "download_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
       "law_c_verdict": "SHIP",
-      "law_c_score": 91.33,
+      "law_c_score": 91.17,
       "clips": {
         "clip_a_hook": {
           "duration_s": 4,
@@ -513,8 +513,8 @@
         },
         "clip_b_proof": {
           "duration_s": 11,
-          "spoken_script": "Avec le boulot, bachoter marche rarement. Le niveau NCLC 7 peut ajouter jusqu'à cinquante points selon ton dossier. Trente-cinq minutes par soir, c'est parfait pour les quatre épreuves.",
-          "onscreen_subtitle": "35 minutes par soir, c'est parfait pour les 4 épreuves.",
+          "spoken_script": "Avec le boulot, bachoter marche rarement. Le niveau NCLC 7 peut ajouter jusqu'à cinquante points selon ton dossier. L'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen.",
+          "onscreen_subtitle": "L'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen.",
           "l20_frame1_motion": "Relaxed open-hand rhythm beginning smoothly at 0.0s."
         },
         "clip_c_cta": {
@@ -525,9 +525,9 @@
         }
       },
       "captions": {
-        "instagram_reels": "Quand on travaille déjà à temps plein au Canada, préparer le TCF Canada entre le métro et le souper peut vite décourager.\n\nUne routine calme de 35 minutes par soir permet de travailler sereinement les quatre épreuves : compréhension orale, compréhension écrite, expression orale et expression écrite. Visite tcf-canada.net (lien en bio) pour découvrir tous les tests et préparer ton examen.\n\nAucune garantie de résidence permanente ni de tirage — plateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC.",
-        "tiktok": "Déjà au Canada et tu repousses ton TCF ? 35 minutes par soir pour travailler compréhension orale, compréhension écrite, expression orale et expression écrite. Découvre les tests sur tcf-canada.net. (Non affilié FEI/IRCC)",
-        "facebook_reels": "Pour tous ceux déjà installés à Montréal, Ottawa, Toronto ou Québec : le TCF Canada n'a pas besoin d'être un marathon de panique.\n\nDécouvre tous les tests de compréhension orale, compréhension écrite, expression orale et expression écrite sur tcf-canada.net pour préparer ton examen à ton rythme.\nDes questions ? WhatsApp : +33 6 03 58 20 21."
+        "instagram_reels": "Quand on travaille déjà à temps plein au Canada, préparer le TCF Canada entre le métro et le souper peut vite décourager.\n\nL'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen sur les quatre épreuves : compréhension orale, compréhension écrite, expression orale et expression écrite. Visite tcf-canada.net (lien en bio) pour découvrir tous les tests et préparer ton examen.\n\nAucune garantie de résidence permanente ni de tirage — plateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC.",
+        "tiktok": "Déjà au Canada et tu repousses ton TCF ? L'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen : compréhension orale, compréhension écrite, expression orale et expression écrite. Découvre les tests sur tcf-canada.net. (Non affilié FEI/IRCC)",
+        "facebook_reels": "Pour tous ceux déjà installés à Montréal, Ottawa, Toronto ou Québec : le TCF Canada n'a pas besoin d'être un marathon de panique.\n\nL'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen sur tcf-canada.net : compréhension orale, compréhension écrite, expression orale et expression écrite.\nDes questions ? WhatsApp : +33 6 03 58 20 21."
       },
       "hashtags": [
         "#VieAuCanada",
@@ -541,8 +541,8 @@
       "hq10_voss_replies": {
         "comment_price_reply": "Tous les détails et les tests de compréhension orale, compréhension écrite, expression orale et expression écrite sont disponibles directement sur tcf-canada.net (lien en bio).",
         "comment_link_reply": "C'est directement sur tcf-canada.net (lien en bio) pour découvrir tous les tests ! Et si tu veux échanger sur ton planning : WhatsApp +33 6 03 58 20 21.",
-        "comment_skeptic_reply": "Je comprends complètement : aucune plateforme ne peut promettre un tirage ou une résidence permanente. L'intérêt d'une routine de 35 minutes par soir, c'est juste la régularité sur les quatre épreuves — découvre les tests sur tcf-canada.net.",
-        "whatsapp_opener": "Allô ! Tu es dans quelle province actuellement et tu vises plutôt Entrée Express ou le Québec / Arrima ? Je t'envoie une idée de rythme du soir pour travailler compréhension orale, compréhension écrite, expression orale et expression écrite."
+        "comment_skeptic_reply": "Je comprends complètement : aucune plateforme ne peut promettre un tirage ou une résidence permanente. L'essentiel, c'est de s'entraîner régulièrement en conditions réelles d'examen sur les quatre épreuves — découvre les tests sur tcf-canada.net.",
+        "whatsapp_opener": "Allô ! Tu es dans quelle province actuellement et tu vises plutôt Entrée Express ou le Québec / Arrima ? Dis-moi quelles épreuves tu veux travailler en priorité : compréhension orale, compréhension écrite, expression orale ou expression écrite."
       }
     },
     {
@@ -616,55 +616,55 @@
       "angle_id": "nclc7_50pts_crs",
       "angle_label_fr": "Objectif NCLC 7+ / +50 pts CRS",
       "angle_label_ar": "هدف NCLC 7+ / +50 نقطة CRS",
-      "hook_id": "H15",
-      "title_fr": "Après le travail : structurer sa préparation NCLC 7+ · Les 4 épreuves",
-      "title_ar": "مورا الخدمة: كيفاش تنظم التحضير لـ NCLC 7+ · الاختبارات الأربعة",
-      "offer_focus": "Méthode sereine NCLC 7+ · tcf-canada.net · WhatsApp +33 6 03 58 20 21",
-      "target_duration_s": 35,
-      "status": "SCRIPT_READY_AWAITING_4A_FLOW_RENDER",
-      "video_url": null,
-      "download_url": null,
-      "law_c_verdict": "PENDING_RENDER",
-      "law_c_score": null,
+      "hook_id": "H_Q3_COMPREHENSION_ORALE_PIEGE",
+      "title_fr": "Compréhension orale : 35 minutes, 39 questions et le piège du changement d’avis",
+      "title_ar": "الفهم الشفوي TCF Canada : 35 دقيقة و39 سؤالاً وفخ تغيير الرأي",
+      "offer_focus": "35 minutes · 39 questions · Les 4 épreuves · tcf-canada.net",
+      "target_duration_s": 24,
+      "status": "LAW_C_SHIP_PUBLISHED",
+      "video_url": "assets/videos/TCF_B01_CLAIRE_03.mp4",
+      "download_url": "assets/videos/TCF_B01_CLAIRE_03.mp4",
+      "law_c_verdict": "SHIP",
+      "law_c_score": 90.0,
       "clips": {
         "clip_a_hook": {
           "duration_s": 6,
-          "spoken_script": "Préparer le niveau NCLC 7+ après le boulot à Montréal sans s'épuiser, c'est possible.",
-          "onscreen_subtitle": "Préparer le NCLC 7+ après le travail sans panique",
-          "l20_frame1_motion": "Natural relaxed inhale and gentle open-hand framing from frame 1 (0.0s)."
+          "spoken_script": "En compréhension orale au TCF Canada, chaque audio ne passe qu'une seule fois. Voici le piège.",
+          "onscreen_subtitle": "En compréhension orale au TCF Canada : chaque audio ne passe qu’une seule fois · Voici le piège",
+          "l20_frame1_motion": "Gentle leaning-in with calm focus and slight head tilt right from frame 1 (0.0s)."
         },
         "clip_b_proof": {
-          "duration_s": 19,
-          "spoken_script": "Au lieu de tout mélanger le soir même, répartis simplement les quatre épreuves selon ton énergie : compréhension orale ou compréhension écrite en semaine, puis expression écrite et expression orale au calme le week-end.",
-          "onscreen_subtitle": "Semaine : compréhension orale & écrite · Week-end : expression écrite & orale",
-          "l20_frame1_motion": "Gentle rhythmic finger count starting right at 0.0s."
+          "duration_s": 7,
+          "spoken_script": "Tu as 35 minutes pour 39 questions. Souvent, la bonne réponse arrive à la toute fin, après un changement d'avis.",
+          "onscreen_subtitle": "35 minutes · 39 questions : la bonne réponse arrive souvent après un changement d’avis",
+          "l20_frame1_motion": "Relaxed open-hand gesture starting smoothly at 0.0s."
         },
         "clip_c_cta": {
-          "duration_s": 10,
-          "spoken_script": "Visite tcf-canada.net pour découvrir tous les tests et préparer ton examen — ou pose ta question sur WhatsApp avant de démarrer.",
-          "onscreen_subtitle": "tcf-canada.net · WhatsApp +33 6 03 58 20 21",
-          "l20_frame1_motion": "Soft appreciative smile and subtle nod at 0.0s."
+          "duration_s": 11,
+          "spoken_script": "Compréhension orale, compréhension écrite, expression orale et expression écrite, visite tcf-canada.net pour découvrir tous les tests et préparer ton examen.",
+          "onscreen_subtitle": "Compréhension orale, compréhension écrite, expression orale et expression écrite · Visite tcf-canada.net · Lien en bio",
+          "l20_frame1_motion": "Gentle warm nod and soft breath smile at 0.0s."
         }
       },
       "captions": {
-        "instagram_reels": "Préparer le TCF Canada ne demande pas de sacrifier tes soirées jusqu'à 2h du matin — juste une organisation claire selon ton rythme :\n• En semaine : compréhension orale et compréhension écrite\n• Le week-end : expression écrite et expression orale\n\nVisite tcf-canada.net (lien en bio) pour découvrir tous les tests et préparer ton examen. Questions ? WhatsApp : +33 6 03 58 20 21.\n\nPlateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC.",
-        "tiktok": "Comment organiser ta préparation au TCF Canada après le boulot sans burnout : compréhension orale, compréhension écrite, expression écrite et expression orale sur tcf-canada.net. (Non affilié FEI/IRCC)",
-        "facebook_reels": "Sauvegarde cette organisation simple si tu prépares le TCF Canada en travaillant à temps plein.\n\nDécouvre tous les entraînements de compréhension orale, compréhension écrite, expression écrite et expression orale sur tcf-canada.net.\nUne question avant de démarrer ? Écris-nous sur WhatsApp : +33 6 03 58 20 21."
+        "instagram_reels": "En compréhension orale au TCF Canada, chaque audio ne passe qu’une seule fois. Tu as 35 minutes pour 39 questions, et la bonne réponse arrive souvent à la toute fin, après un changement d’avis.\n\nDécouvre tous les tests de compréhension orale, compréhension écrite, expression orale et expression écrite sur tcf-canada.net (lien en bio) pour t’entraîner régulièrement en conditions réelles d’examen.\n\nPlateforme indépendante de préparation, non affiliée à France Éducation international (FEI) ni à IRCC.",
+        "tiktok": "Piège classique en compréhension orale au TCF Canada : 35 minutes pour 39 questions, chaque audio passe une seule fois et la réponse change souvent à la fin. Prépare les quatre épreuves (compréhension orale, compréhension écrite, expression orale et expression écrite) sur tcf-canada.net (lien en bio). Préparation indépendante · non affiliée FEI / IRCC.",
+        "facebook_reels": "En compréhension orale au TCF Canada (35 minutes · 39 questions), méfie-toi des changements d’avis en fin d’extrait — chaque audio ne passe qu’une seule fois.\n\nVisite tcf-canada.net (lien en bio) pour découvrir les entraînements de compréhension orale, compréhension écrite, expression orale et expression écrite en conditions réelles d’examen.\nDes questions ? WhatsApp : +33 6 03 58 20 21.\n\nPlateforme indépendante · non affiliée à France Éducation international (FEI) ni à IRCC."
       },
       "hashtags": [
         "#TCFCanada",
-        "#RoutineEtude",
-        "#Montreal",
-        "#NCLC7",
+        "#ComprehensionOrale",
         "#EntreeExpress",
         "#Arrima",
-        "#ExpatFrancophone"
+        "#Montreal",
+        "#NCLC7",
+        "#PreparationTCF"
       ],
       "hq10_voss_replies": {
-        "comment_price_reply": "Tous les détails et les entraînements pour compréhension orale, compréhension écrite, expression écrite et expression orale sont consultables directement sur tcf-canada.net (lien en bio).",
-        "comment_link_reply": "Tu retrouves tout sur tcf-canada.net (lien en bio), et pour poser une question sur ton organisation avant de commencer : WhatsApp +33 6 03 58 20 21.",
-        "comment_skeptic_reply": "Chaque parcours est différent et aucun site ne garantit un score précis — cette organisation sert surtout à répartir les quatre épreuves sans tout abandonner en route.",
-        "whatsapp_opener": "Allô ! Tu arrives à dégager combien de moments par semaine pour réviser ? Je peux t'aider à répartir compréhension orale, compréhension écrite, expression écrite et expression orale selon ton horaire."
+        "comment_price_reply": "Tous les détails et les entraînements en conditions réelles pour les quatre épreuves (compréhension orale, compréhension écrite, expression orale et expression écrite) sont disponibles directement sur tcf-canada.net (lien en bio).",
+        "comment_link_reply": "Rendez-vous sur tcf-canada.net (lien en bio) pour découvrir la compréhension orale et les trois autres épreuves en conditions réelles d’examen. Besoin d’un renseignement ? WhatsApp : +33 6 03 58 20 21.",
+        "comment_skeptic_reply": "C’est normal d’être exigeant — aucune plateforme ne peut promettre un score précis. L’essentiel, c’est de s’entraîner régulièrement en conditions réelles d’examen sur tcf-canada.net, notamment sur les pièges audio de compréhension orale.",
+        "whatsapp_opener": "Allô ! Tu prépares le TCF Canada pour Entrée Express ou Arrima ? Dis-moi si tu veux surtout travailler la compréhension orale (35 minutes, 39 questions) ou les quatre épreuves complètes."
       }
     }
   ]

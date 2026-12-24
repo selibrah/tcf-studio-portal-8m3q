@@ -72,7 +72,7 @@
     fr: {
       brandTitle: "tcf-canada.net",
       brandSub: "Studio de validation · Claire",
-      batchPill: "Claire · 1 prête",
+      batchPill: "Claire · 3 prêtes",
       installStudio: "Kit autonome (/dl/)",
       heroTitle: "Revue de Claire",
       heroSub: "Regardez, cliquez, validez — vos retours arrivent en direct au studio.",
@@ -162,7 +162,7 @@
     ar: {
       brandTitle: "tcf-canada.net",
       brandSub: "أستوديو المراجعة · كلير",
-      batchPill: "كلير · 1 جاهزة",
+      batchPill: "كلير · 3 جاهزة",
       installStudio: "Kit مستقل (/dl/)",
       heroTitle: "مراجعة كلير",
       heroSub: "تفرج، كليكي، ووافق — الفيدباك ديالك كيوصل مباشرة للاستوديو.",
