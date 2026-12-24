@@ -500,39 +500,39 @@
       "angle_label_fr": "Déjà au Canada (RP / Arrima)",
       "angle_label_ar": "ديجا فكندا (RP / Arrima)",
       "hook_id": "H13",
-      "title_fr": "Déjà au Canada : viser +50 pts Entrée Express ($34.99 / 2 mois)",
-      "title_ar": "ديجا فكندا: هدف +50 نقطة Entrée Express ($34.99 / شهرين)",
-      "offer_focus": "$34.99 (2 mois) · Déjà au Canada",
-      "target_duration_s": 34,
+      "title_fr": "Déjà au Canada : viser +50 points Entrée Express · Les 4 épreuves",
+      "title_ar": "ديجا فكندا: هدف +50 نقطة Entrée Express · الاختبارات الأربعة",
+      "offer_focus": "Découverte des 4 épreuves · tcf-canada.net",
+      "target_duration_s": 26,
       "status": "LAW_C_SHIP_PUBLISHED",
       "video_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
       "download_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
       "law_c_verdict": "SHIP",
-      "law_c_score": 90.67,
+      "law_c_score": 91.33,
       "clips": {
         "clip_a_hook": {
-          "duration_s": 6,
-          "spoken_script": "Déjà installé au Canada et tu repousses ton TCF depuis six mois ? Regarde ça.",
-          "onscreen_subtitle": "Déjà au Canada et TCF toujours repoussé ?",
+          "duration_s": 4,
+          "spoken_script": "Déjà au Canada, et tu repousses ton TCF depuis six mois ?",
+          "onscreen_subtitle": "Déjà au Canada et tu repousses ton TCF depuis 6 mois ?",
           "l20_frame1_motion": "Gentle leaning-in smile and slight head tilt right from frame 1 (0.0s)."
         },
         "clip_b_proof": {
-          "duration_s": 18,
-          "spoken_script": "Avec le travail à temps plein, le bachotage de dernière minute marche rarement. Pourtant, viser le NCLC 7+ peut débloquer jusqu'à cinquante points supplémentaires dans Entrée Express selon ton dossier. Deux mois à trente-cinq minutes par soir suffisent pour travailler les quatre épreuves sereinement.",
-          "onscreen_subtitle": "35 min/soir × 2 mois = routine calme sans panique",
+          "duration_s": 11,
+          "spoken_script": "Avec le boulot, bachoter marche rarement. Le niveau NCLC 7 peut ajouter jusqu'à cinquante points selon ton dossier. Trente-cinq minutes par soir, c'est parfait pour les quatre épreuves.",
+          "onscreen_subtitle": "35 minutes par soir, c'est parfait pour les 4 épreuves.",
           "l20_frame1_motion": "Relaxed open-hand rhythm beginning smoothly at 0.0s."
         },
         "clip_c_cta": {
-          "duration_s": 10,
-          "spoken_script": "Le pack 2 mois est à $34.99 sur tcf-canada.net — et tu peux tester 3 séries gratuites sans compte avant de te décider.",
-          "onscreen_subtitle": "2 mois à $34.99 · 3 séries gratuites · tcf-canada.net",
+          "duration_s": 11,
+          "spoken_script": "Compréhension orale, compréhension écrite, expression orale et expression écrite : visite tcf-canada.net pour découvrir tous les tests et préparer ton examen.",
+          "onscreen_subtitle": "Compréhension orale, compréhension écrite, expression orale et expression écrite · Visite tcf-canada.net",
           "l20_frame1_motion": "Gentle warm nod and soft breath smile at 0.0s."
         }
       },
       "captions": {
-        "instagram_reels": "Quand on travaille déjà à temps plein au Canada, préparer le TCF entre le métro et le souper peut vite décourager.\n\nUne routine calme de 35 min/soir sur 2 mois ($34.99) permet de parcourir les 4 épreuves sur des sujets 2026/2027 sans pression. Commence gratuitement par 3 séries CO/CE sans inscription sur tcf-canada.net (lien en bio).\n\nAucune garantie de RP ou de tirage — plateforme indépendante non affiliée à FEI ni à IRCC.",
-        "tiktok": "Déjà au Canada et tu repousses ton TCF ? Passe sur une routine calme de 2 mois ($34.99). 3 tests gratuits sans inscription sur tcf-canada.net. (Non affilié FEI/IRCC)",
-        "facebook_reels": "Pour tous ceux déjà installés à Montréal, Ottawa, Toronto ou Québec : le TCF Canada n'a pas besoin d'être un marathon de panique.\n\nTeste 3 séries CO/CE gratuites sans compte sur tcf-canada.net, puis planifie sereinement avec le pack 2 mois ($34.99).\nDes questions ? WhatsApp : +33 6 03 58 20 21."
+        "instagram_reels": "Quand on travaille déjà à temps plein au Canada, préparer le TCF Canada entre le métro et le souper peut vite décourager.\n\nUne routine calme de 35 minutes par soir permet de travailler sereinement les quatre épreuves : compréhension orale, compréhension écrite, expression orale et expression écrite. Visite tcf-canada.net (lien en bio) pour découvrir tous les tests et préparer ton examen.\n\nAucune garantie de résidence permanente ni de tirage — plateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC.",
+        "tiktok": "Déjà au Canada et tu repousses ton TCF ? 35 minutes par soir pour travailler compréhension orale, compréhension écrite, expression orale et expression écrite. Découvre les tests sur tcf-canada.net. (Non affilié FEI/IRCC)",
+        "facebook_reels": "Pour tous ceux déjà installés à Montréal, Ottawa, Toronto ou Québec : le TCF Canada n'a pas besoin d'être un marathon de panique.\n\nDécouvre tous les tests de compréhension orale, compréhension écrite, expression orale et expression écrite sur tcf-canada.net pour préparer ton examen à ton rythme.\nDes questions ? WhatsApp : +33 6 03 58 20 21."
       },
       "hashtags": [
         "#VieAuCanada",
@@ -544,10 +544,10 @@
         "#TravailAuCanada"
       ],
       "hq10_voss_replies": {
-        "comment_price_reply": "Le pack 2 mois est à $34.99 (soit environ 0,58 $/jour pour toute la banque 2026/2027). Tu peux commencer sans rien payer avec les 3 séries CO/CE gratuites sans inscription sur tcf-canada.net.",
-        "comment_link_reply": "C'est directement sur tcf-canada.net (lien en bio) ! Les 3 premières séries s'ouvrent sans compte, et si tu veux qu'on échange sur ton planning : WhatsApp +33 6 03 58 20 21.",
-        "comment_skeptic_reply": "Je comprends complètement : aucune plateforme ne peut promettre un tirage ou une résidence permanente. L'intérêt du format 2 mois, c'est juste la régularité et l'absence de stress de dernière minute — teste déjà 1 série gratuite pour voir.",
-        "whatsapp_opener": "Allô ! Tu es dans quelle province actuellement et tu vises plutôt Entrée Express ou le Québec / Arrima ? Je t'envoie une petite idée de rythme du soir adaptée à ton emploi du temps."
+        "comment_price_reply": "Tous les détails et les tests de compréhension orale, compréhension écrite, expression orale et expression écrite sont disponibles directement sur tcf-canada.net (lien en bio).",
+        "comment_link_reply": "C'est directement sur tcf-canada.net (lien en bio) pour découvrir tous les tests ! Et si tu veux échanger sur ton planning : WhatsApp +33 6 03 58 20 21.",
+        "comment_skeptic_reply": "Je comprends complètement : aucune plateforme ne peut promettre un tirage ou une résidence permanente. L'intérêt d'une routine de 35 minutes par soir, c'est juste la régularité sur les quatre épreuves — découvre les tests sur tcf-canada.net.",
+        "whatsapp_opener": "Allô ! Tu es dans quelle province actuellement et tu vises plutôt Entrée Express ou le Québec / Arrima ? Je t'envoie une idée de rythme du soir pour travailler compréhension orale, compréhension écrite, expression orale et expression écrite."
       }
     },
     {
