@@ -47,14 +47,14 @@
     { id: "shorter", group: "tweak", emoji: "✂️", fr: "Plus court", ar: "قصر شوية" },
     { id: "adjust_script", group: "tweak", emoji: "🗣️", fr: "Ajuster le script", ar: "عدل السكريبت" },
     { id: "adjust_subtitles", group: "tweak", emoji: "💬", fr: "Ajuster sous-titres", ar: "عدل السوطيتر" },
-    { id: "adjust_cta_price", group: "tweak", emoji: "🎯", fr: "Modifier CTA / prix", ar: "بدل CTA / الثمن" },
+    { id: "adjust_cta_price", group: "tweak", emoji: "🎯", fr: "Ajuster le CTA / message", ar: "عدل الدعوة للعمل" },
     { id: "add_whatsapp", group: "tweak", emoji: "📱", fr: "Ajouter WhatsApp", ar: "زيد واتساب" },
     { id: "test_other_hook", group: "tweak", emoji: "🔁", fr: "Tester autre accroche", ar: "جرب بداية أخرى" },
   ];
 
   const GLOBAL_DIRECTION_TAGS = [
     { id: "more_claire_videos", emoji: "👩", fr: "Plus de vidéos Claire", ar: "فيديوهات كثر ديال كلير" },
-    { id: "focus_free_3_series", emoji: "🎁", fr: "Pousser les 3 séries gratuites", ar: "بين 3 سلاسل فابور" },
+    { id: "focus_free_3_series", emoji: "🎁", fr: "Mettre en avant les 4 épreuves", ar: "ركز على الاختبارات الأربعة" },
     { id: "focus_whatsapp", emoji: "📱", fr: "Plus d'appels WhatsApp", ar: "زيد واتساب كثر" },
     { id: "tone_more_pro", emoji: "🎓", fr: "Ton plus pro", ar: "أسلوب بروفيسيونيل كثر" },
     { id: "tone_more_warm", emoji: "☀️", fr: "Ton plus chaleureux", ar: "أسلوب قريب ودافئ" },
@@ -65,7 +65,7 @@
     { id: "ok_as_is", emoji: "✅", fr: "Validé tel quel", ar: "مزيان هكا" },
     { id: "cut_end", emoji: "✂️", fr: "Coupe la fin", ar: "قطع اللخر" },
     { id: "change_text", emoji: "💬", fr: "Change le texte affiché", ar: "بدل النص اللي كيبان" },
-    { id: "highlight_free", emoji: "🎯", fr: "Mets plus en avant les 3 séries gratuites", ar: "بين 3 سلاسل فابور كثر" },
+    { id: "highlight_free", emoji: "🎯", fr: "Mets plus en avant TCF-Canada.net", ar: "بين TCF-Canada.net كثر" },
   ];
 
   const I18N = {
@@ -148,7 +148,7 @@
       clipC: "Clip C · Appel à l'action",
       subtitleLabel: "Sous-titre à l'écran",
       motionLabel: "Mouvement frame 1",
-      freeFact: "3 séries CO/CE gratuites · 0 inscription",
+      freeFact: "4 épreuves officielles · 167 min",
       loadError: "Impossible de charger les données du studio. Vérifiez studio_data.json.",
       exportedOk: "Sauvegarde JSON téléchargée ✓",
       exportedAndFlushed: "Sauvegarde JSON téléchargée · file synchronisée ✓",
@@ -238,7 +238,7 @@
       clipC: "المقطع C · الدعوة للعمل",
       subtitleLabel: "الترجمة على الشاشة",
       motionLabel: "حركة بداية اللقطة",
-      freeFact: "3 سلاسل CO/CE فابور · بلا تسجيل",
+      freeFact: "4 اختبارات رسمية · 167 دقيقة",
       loadError: "تعذر تحميل بيانات الأستوديو. تأكد من studio_data.json.",
       exportedOk: "تم تحميل نسخة JSON ✓",
       exportedAndFlushed: "تم تحميل نسخة JSON · تمت مزامنة اللائحة ✓",
@@ -1106,13 +1106,19 @@
   function renderFacts() {
     const host = document.getElementById("factsStrip");
     if (!host || !state.data || !state.data.verified_site_facts) return;
-    const inv = state.data.verified_site_facts.inventory;
-    const prices = state.data.verified_site_facts.pricing_usd;
+    const inv = state.data.verified_site_facts.inventory || {};
+    const coCount = inv.comprehension_orale_series ?? inv.co_series ?? 30;
+    const ceCount = inv.comprehension_ecrite_series ?? inv.ce_series ?? 30;
+    const eeCount = inv.expression_ecrite_prompts ?? inv.ee_prompts ?? 65;
+    const eoCount = inv.expression_orale_prompts ?? inv.eo_prompts ?? 66;
     const chips = [
       { text: t("freeFact"), free: true },
-      { text: `${inv.co_series} CO · ${inv.ce_series} CE · ${inv.ee_prompts} EE · ${inv.eo_prompts} EO`, free: false },
-      { text: `${inv.c1_c2_models} modèles C1/C2 · ${inv.exam_topics_edition}`, free: false },
-      { text: `$${prices.pack_5_jours} · $${prices.pack_1_mois} · $${prices.pack_2_mois}`, free: false },
+      {
+        text: `${coCount} séries Compréhension orale · ${ceCount} Compréhension écrite · ${eeCount} Expression écrite · ${eoCount} Expression orale`,
+        free: false,
+      },
+      { text: `${inv.c1_c2_models ?? 36} modèles C1/C2 · ${inv.exam_topics_edition || "2026/2027"}`, free: false },
+      { text: "tcf-canada.net · Préparation indépendante", free: false },
     ];
     host.innerHTML = chips
       .map(

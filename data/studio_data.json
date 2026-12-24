@@ -4,24 +4,19 @@
   "batch_id": "batch_01",
   "batch_title_fr": "Lot #01 — 9 vidéos organiques TCF Canada",
   "batch_title_ar": "الدفعة #01 — 9 فيديوهات طبيعية لـ TCF Canada",
-  "updated_at": "2026-12-24T03:20:00Z",
+  "updated_at": "2026-12-24T20:45:00Z",
   "flow_account_status": "ACTIVE_ISOLATED_4A",
   "verified_site_facts": {
     "domain": "tcf-canada.net",
-    "free_hook": "3 premières séries CO/CE gratuites sans inscription (Séries 1–3)",
+    "platform_focus": "Entraînement en ligne aux quatre épreuves du TCF Canada : compréhension orale, compréhension écrite, expression orale et expression écrite",
     "inventory": {
-      "co_series": 30,
-      "ce_series": 30,
-      "ee_prompts": 65,
-      "eo_prompts": 66,
+      "comprehension_orale_series": 30,
+      "comprehension_ecrite_series": 30,
+      "expression_ecrite_prompts": 65,
+      "expression_orale_prompts": 66,
       "c1_c2_models": 36,
       "audio_packs": 30,
       "exam_topics_edition": "2026/2027"
-    },
-    "pricing_usd": {
-      "pack_5_jours": 12.99,
-      "pack_1_mois": 19.99,
-      "pack_2_mois": 34.99
     },
     "whatsapp_closing": "+33 6 03 58 20 21",
     "compliance": "Plateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC"
@@ -93,33 +88,33 @@
   "angles": [
     {
       "id": "panic_5d_1299",
-      "label_fr": "Urgence J-5 (Pack $12.99)",
-      "label_ar": "طوارئ آخر 5 أيام ($12.99)",
-      "primary_offer": "$12.99 (5 jours)"
+      "label_fr": "Urgence J-5 avant l'examen",
+      "label_ar": "طوارئ آخر 5 أيام قبل الامتحان",
+      "primary_focus": "Entraînement ciblé sur les quatre épreuves (5 jours)"
     },
     {
       "id": "nclc7_50pts_crs",
       "label_fr": "Objectif NCLC 7+ / +50 pts CRS",
       "label_ar": "هدف NCLC 7+ / +50 نقطة CRS",
-      "primary_offer": "$19.99 (1 mois) / 36 modèles C1/C2"
+      "primary_focus": "36 modèles C1/C2 et entraînement complet"
     },
     {
       "id": "fail_comeback_story",
       "label_fr": "Retour après un échec",
       "label_ar": "رجعة بعد ما طاح فالامتحان",
-      "primary_offer": "$19.99 (1 mois)"
+      "primary_focus": "Méthodologie structurée sur les quatre épreuves"
     },
     {
       "id": "in_canada_pr_3499",
       "label_fr": "Déjà au Canada (RP / Arrima)",
       "label_ar": "ديجا فكندا (RP / Arrima)",
-      "primary_offer": "$34.99 (2 mois) + WhatsApp +33 6 03 58 20 21"
+      "primary_focus": "Préparation complète + WhatsApp +33 6 03 58 20 21"
     },
     {
       "id": "free_3_exams_bait",
-      "label_fr": "3 séries gratuites sans inscription",
-      "label_ar": "3 امتحانات فابور بلا تسجيل",
-      "primary_offer": "Séries 1–3 CO/CE gratuites (0 inscription)"
+      "label_fr": "Découverte des séries d'entraînement",
+      "label_ar": "اكتشاف سلاسل التمرين على المنصة",
+      "primary_focus": "Compréhension orale et compréhension écrite sur tcf-canada.net"
     }
   ],
   "videos": [
@@ -557,58 +552,58 @@
       "persona_name": "Claire",
       "portal_ref_image": "assets/personas/claire_ref.jpg",
       "language": "FR",
-      "angle_id": "free_3_exams_bait",
-      "angle_label_fr": "3 séries gratuites sans inscription",
-      "angle_label_ar": "3 امتحانات فابور بلا تسجيل",
-      "hook_id": "H14",
-      "title_fr": "Arrima / Québec : 3 tests gratuits sans inscription",
-      "title_ar": "Arrima / كيبيك: 3 امتحانات فابور بلا تسجيل",
-      "offer_focus": "Séries 1–3 CO/CE gratuites · 30 CO + 30 CE",
-      "target_duration_s": 31,
-      "status": "SCRIPT_READY_AWAITING_4A_FLOW_RENDER",
-      "video_url": null,
-      "download_url": null,
-      "law_c_verdict": "PENDING_RENDER",
-      "law_c_score": null,
+      "angle_id": "v2_angle_ee_tache3",
+      "angle_label_fr": "Expression écrite · Tâche 3",
+      "angle_label_ar": "التعبير الكتابي · المهمة 3",
+      "hook_id": "H_TREND_01_EXPRESSION_ECRITE_TACHE3",
+      "title_fr": "Expression écrite : le piège de la tâche 3 (60 minutes · 3 tâches)",
+      "title_ar": "التعبير الكتابي فـ TCF Canada : فخ المهمة 3 (60 دقيقة · 3 مهام)",
+      "offer_focus": "60 minutes · 3 tâches · modèles guidés · TCF-Canada.net",
+      "target_duration_s": 22,
+      "status": "LAW_C_SHIP_PUBLISHED",
+      "video_url": "assets/videos/TCF_B01_CLAIRE_02.mp4",
+      "download_url": "assets/videos/TCF_B01_CLAIRE_02.mp4",
+      "law_c_verdict": "SHIP",
+      "law_c_score": 92.67,
       "clips": {
         "clip_a_hook": {
-          "duration_s": 6,
-          "spoken_script": "Arrima, Québec : j'ai cherché un site qui laisse vraiment tester avant de sortir la carte.",
-          "onscreen_subtitle": "Tester le TCF avant de payer ? Oui, sans compte",
-          "l20_frame1_motion": "Light candid shoulder lift and friendly eye-contact lock from frame 1 (0.0s)."
+          "duration_s": 8,
+          "spoken_script": "En expression écrite au TCF Canada, presque tout le monde tombe dans le même piège.",
+          "onscreen_subtitle": "Expression écrite au TCF Canada : le piège classique",
+          "l20_frame1_motion": "Gentle leaning-in with warm candid empathy and slight head tilt right from frame 1 (0.0s)."
         },
         "clip_b_proof": {
-          "duration_s": 15,
-          "spoken_script": "Sur tcf-canada.net, tu ouvres les trois premières séries de CO et CE directement, zéro email demandé, zéro abonnement caché. Et derrière, tu as trente séries CO et trente CE actualisées.",
-          "onscreen_subtitle": "Séries 1–3 gratuites · 0 email · 30 CO + 30 CE",
-          "l20_frame1_motion": "Smooth gentle palm gesture outward starting at 0.0s."
+          "duration_s": 12,
+          "spoken_script": "Tu as soixante minutes pour trois tâches. À la tâche trois, résumer deux textes ne suffit pas : il faut les confronter.",
+          "onscreen_subtitle": "60 min · 3 tâches : en tâche 3, il faut confronter les 2 textes",
+          "l20_frame1_motion": "Relaxed open-hand gesture starting smoothly at 0.0s."
         },
         "clip_c_cta": {
-          "duration_s": 10,
-          "spoken_script": "Fais d'abord un vrai test en ligne pour connaître ton niveau actuel — c'est gratuit sur tcf-canada.net. Lien dans la bio.",
-          "onscreen_subtitle": "Diagnostic gratuit sur tcf-canada.net",
-          "l20_frame1_motion": "Warm nod transitioning to soft welcoming smile at 0.0s."
+          "duration_s": 12,
+          "spoken_script": "Pour t'entraîner en conditions réelles avec des modèles guidés pour les quatre épreuves, découvre TCF-Canada.net. Le lien est en bio.",
+          "onscreen_subtitle": "Conditions réelles · modèles guidés · TCF-Canada.net · Lien en bio",
+          "l20_frame1_motion": "Warm genuine smile and gentle nod starting smoothly at 0.0s."
         }
       },
       "captions": {
-        "instagram_reels": "Avant de choisir un site de préparation pour Arrima ou Entrée Express, le plus simple reste de tester en vrai sans carte ni email.\n\nLes 3 premières séries CO/CE sont accessibles gratuitement et sans inscription sur tcf-canada.net (30 CO + 30 CE disponibles au total). Lien en bio.\n\nPlateforme indépendante non affiliée à FEI, IRCC ni Arrima.",
-        "tiktok": "Enfin un site TCF Canada où tu peux faire 3 vraies séries CO/CE sans même créer de compte ! Direction tcf-canada.net (lien en bio). Non affilié FEI/IRCC.",
-        "facebook_reels": "Fatigué des sites qui demandent ta carte bancaire juste pour voir une question ?\n\nTeste les Séries 1 à 3 CO/CE gratuitement et sans inscription sur tcf-canada.net (30 CO + 30 CE actualisées 2026/2027). Questions ? WhatsApp : +33 6 03 58 20 21."
+        "instagram_reels": "En expression écrite au TCF Canada, tu as 60 minutes pour 3 tâches. À la tâche 3, résumer deux textes ne suffit pas : il faut confronter les points de vue.\n\nDécouvre TCF-Canada.net (lien en bio) pour t'entraîner en conditions réelles avec des modèles guidés pour les quatre épreuves : compréhension orale, compréhension écrite, expression orale et expression écrite.\n\nPréparation indépendante · non affiliée à France Éducation international (FEI) ni à IRCC.",
+        "tiktok": "Piège classique en expression écrite au TCF Canada : 60 minutes pour 3 tâches, et à la tâche 3 il faut confronter les deux textes. Entraîne-toi en conditions réelles avec des modèles guidés sur TCF-Canada.net (lien en bio). Préparation indépendante · non affiliée FEI / IRCC.",
+        "facebook_reels": "En expression écrite au TCF Canada (60 minutes · 3 tâches), la tâche 3 demande de confronter deux documents, pas seulement de les résumer.\n\nDécouvre TCF-Canada.net pour t'entraîner en conditions réelles avec des modèles guidés sur les quatre épreuves : compréhension orale, compréhension écrite, expression orale et expression écrite. Questions ? WhatsApp : +33 6 03 58 20 21.\n\nPréparation indépendante · non affiliée FEI / IRCC."
       },
       "hashtags": [
-        "#Arrima",
-        "#QuebecImmigration",
         "#TCFCanada",
+        "#ExpressionEcrite",
+        "#Tache3",
+        "#EntreeExpress",
+        "#Arrima",
         "#Montreal",
-        "#TestGratuit",
-        "#ComprehensionOrale",
-        "#ExpatCanada"
+        "#NCLC7"
       ],
       "hq10_voss_replies": {
-        "comment_price_reply": "Le test initial est totalement gratuit (Séries 1–3 CO/CE sans inscription). Si tu souhaites ensuite débloquer toute la banque : $12.99 (5 jours), $19.99 (1 mois) ou $34.99 (2 mois).",
-        "comment_link_reply": "Tape tcf-canada.net (ou clique sur le lien en bio) : tu peux lancer les 3 premières séries directement sans créer de compte. Besoin d'aide ? WhatsApp +33 6 03 58 20 21.",
-        "comment_skeptic_reply": "Tout à fait normal d'être prudent face aux abonnements cachés — justement, ici il n'y a même pas de formulaire d'inscription pour essayer les 3 premières séries.",
-        "whatsapp_opener": "Allô ! Tu prépares le TCF Canada dans le cadre d'Arrima (Québec) ou d'Entrée Express ? Tu as déjà fait une première simulation pour voir où tu te situes ?"
+        "comment_price_reply": "Tous les détails et les entraînements en conditions réelles pour les quatre épreuves (compréhension orale, compréhension écrite, expression orale et expression écrite) sont disponibles directement sur TCF-Canada.net (lien en bio).",
+        "comment_link_reply": "Rendez-vous sur TCF-Canada.net (lien en bio) pour découvrir les modèles guidés et préparer l'expression écrite et les trois autres épreuves. Besoin d'aide ? WhatsApp : +33 6 03 58 20 21.",
+        "comment_skeptic_reply": "C'est normal d'être prudent — aucune plateforme ne peut garantir un score ou un résultat d'immigration. Tu peux découvrir l'interface et les modèles guidés d'expression écrite directement sur TCF-Canada.net.",
+        "whatsapp_opener": "Allô ! Tu prépares le TCF Canada pour Entrée Express ou Arrima ? Dis-moi si tu veux surtout travailler la tâche 3 en expression écrite ou les quatre épreuves complètes."
       }
     },
     {
@@ -618,13 +613,13 @@
       "persona_name": "Claire",
       "portal_ref_image": "assets/personas/claire_ref.jpg",
       "language": "FR",
-      "angle_id": "in_canada_pr_3499",
-      "angle_label_fr": "Déjà au Canada (RP / Arrima)",
-      "angle_label_ar": "ديجا فكندا (RP / Arrima)",
+      "angle_id": "nclc7_50pts_crs",
+      "angle_label_fr": "Objectif NCLC 7+ / +50 pts CRS",
+      "angle_label_ar": "هدف NCLC 7+ / +50 نقطة CRS",
       "hook_id": "H15",
-      "title_fr": "Routine calme 2 mois NCLC 7+ + Q&A WhatsApp ($34.99)",
-      "title_ar": "روتين هادئ لشهرين NCLC 7+ + أسئلة واتساب ($34.99)",
-      "offer_focus": "$34.99 (2 mois) + WhatsApp +33 6 03 58 20 21",
+      "title_fr": "Après le travail : structurer sa préparation NCLC 7+ · Les 4 épreuves",
+      "title_ar": "مورا الخدمة: كيفاش تنظم التحضير لـ NCLC 7+ · الاختبارات الأربعة",
+      "offer_focus": "Méthode sereine NCLC 7+ · tcf-canada.net · WhatsApp +33 6 03 58 20 21",
       "target_duration_s": 35,
       "status": "SCRIPT_READY_AWAITING_4A_FLOW_RENDER",
       "video_url": null,
@@ -634,27 +629,27 @@
       "clips": {
         "clip_a_hook": {
           "duration_s": 6,
-          "spoken_script": "Ma routine calme de deux mois pour préparer le NCLC 7+ après le boulot à Montréal.",
-          "onscreen_subtitle": "Routine calme 2 mois · NCLC 7+ après le travail",
+          "spoken_script": "Préparer le niveau NCLC 7+ après le boulot à Montréal sans s'épuiser, c'est possible.",
+          "onscreen_subtitle": "Préparer le NCLC 7+ après le travail sans panique",
           "l20_frame1_motion": "Natural relaxed inhale and gentle open-hand framing from frame 1 (0.0s)."
         },
         "clip_b_proof": {
           "duration_s": 19,
-          "spoken_script": "Lundi et mercredi : une série CO avec les packs audio. Mardi et jeudi : CE chronométrée. Le weekend : une tâche EE et un sujet EO inspirés des soixante-cinq et soixante-six sujets 2026/2027, relus avec les trente-six modèles C1/C2. Pas de nuits blanches.",
-          "onscreen_subtitle": "Lun/Mer CO · Mar/Jeu CE · Week-end EE/EO",
+          "spoken_script": "Au lieu de tout mélanger le soir même, répartis simplement les quatre épreuves selon ton énergie : compréhension orale ou compréhension écrite en semaine, puis expression écrite et expression orale au calme le week-end.",
+          "onscreen_subtitle": "Semaine : compréhension orale & écrite · Week-end : expression écrite & orale",
           "l20_frame1_motion": "Gentle rhythmic finger count starting right at 0.0s."
         },
         "clip_c_cta": {
           "duration_s": 10,
-          "spoken_script": "Tu peux suivre ce rythme avec le pack 2 mois à $34.99 sur tcf-canada.net — ou poser ta question sur WhatsApp avant de démarrer.",
-          "onscreen_subtitle": "Pack 2 mois $34.99 · WhatsApp +33 6 03 58 20 21",
+          "spoken_script": "Visite tcf-canada.net pour découvrir tous les tests et préparer ton examen — ou pose ta question sur WhatsApp avant de démarrer.",
+          "onscreen_subtitle": "tcf-canada.net · WhatsApp +33 6 03 58 20 21",
           "l20_frame1_motion": "Soft appreciative smile and subtle nod at 0.0s."
         }
       },
       "captions": {
-        "instagram_reels": "Préparer le TCF Canada ne demande pas de sacrifier tes soirées jusqu'à 2h du matin — juste un rythme clair :\n• Lun/Mer : CO (30 séries / 30 packs audio)\n• Mar/Jeu : CE chronométrée (30 séries)\n• Week-end : EE (65 sujets) + EO (66 sujets) + 36 modèles C1/C2\n\nPack 2 mois : $34.99 (3 séries CO/CE gratuites sans inscription pour commencer). Questions ? WhatsApp : +33 6 03 58 20 21.\n\nPlateforme indépendante non affiliée à FEI ni à IRCC.",
-        "tiktok": "Ma routine calme après le boulot à Montréal pour préparer le NCLC 7+ sans burnout. 2 mois à $34.99 ou 3 tests gratuits sans compte sur tcf-canada.net. (Non affilié FEI/IRCC)",
-        "facebook_reels": "Sauvegarde cette routine hebdomadaire toute simple si tu prépares le TCF Canada en travaillant à temps plein.\n\nTout est inclus sur tcf-canada.net (sujets actualisés 2026/2027) : 3 séries CO/CE gratuites sans inscription, puis pack 2 mois à $34.99.\nUne question avant de démarrer ? Écris-nous sur WhatsApp : +33 6 03 58 20 21."
+        "instagram_reels": "Préparer le TCF Canada ne demande pas de sacrifier tes soirées jusqu'à 2h du matin — juste une organisation claire selon ton rythme :\n• En semaine : compréhension orale et compréhension écrite\n• Le week-end : expression écrite et expression orale\n\nVisite tcf-canada.net (lien en bio) pour découvrir tous les tests et préparer ton examen. Questions ? WhatsApp : +33 6 03 58 20 21.\n\nPlateforme indépendante non affiliée à France Éducation international (FEI) ni à IRCC.",
+        "tiktok": "Comment organiser ta préparation au TCF Canada après le boulot sans burnout : compréhension orale, compréhension écrite, expression écrite et expression orale sur tcf-canada.net. (Non affilié FEI/IRCC)",
+        "facebook_reels": "Sauvegarde cette organisation simple si tu prépares le TCF Canada en travaillant à temps plein.\n\nDécouvre tous les entraînements de compréhension orale, compréhension écrite, expression écrite et expression orale sur tcf-canada.net.\nUne question avant de démarrer ? Écris-nous sur WhatsApp : +33 6 03 58 20 21."
       },
       "hashtags": [
         "#TCFCanada",
@@ -666,10 +661,10 @@
         "#ExpatFrancophone"
       ],
       "hq10_voss_replies": {
-        "comment_price_reply": "Le pack 2 mois est à $34.99 pour suivre la routine complète sans stress. Si tu préfères tester d'abord : les 3 premières séries CO/CE sont gratuites sans inscription sur tcf-canada.net.",
-        "comment_link_reply": "Tu retrouves tout sur tcf-canada.net (lien en bio), et pour poser une question sur ton planning avant de commencer : WhatsApp +33 6 03 58 20 21.",
-        "comment_skeptic_reply": "Chaque parcours est différent et aucun site ne garantit un score précis — cette routine sert surtout à garder un rythme réaliste sur 8 semaines sans tout abandonner en route.",
-        "whatsapp_opener": "Allô ! Tu arrives à dégager combien de soirs par semaine pour réviser ? Je peux te partager la répartition CO/CE/EE/EO qui colle le mieux à ton horaire."
+        "comment_price_reply": "Tous les détails et les entraînements pour compréhension orale, compréhension écrite, expression écrite et expression orale sont consultables directement sur tcf-canada.net (lien en bio).",
+        "comment_link_reply": "Tu retrouves tout sur tcf-canada.net (lien en bio), et pour poser une question sur ton organisation avant de commencer : WhatsApp +33 6 03 58 20 21.",
+        "comment_skeptic_reply": "Chaque parcours est différent et aucun site ne garantit un score précis — cette organisation sert surtout à répartir les quatre épreuves sans tout abandonner en route.",
+        "whatsapp_opener": "Allô ! Tu arrives à dégager combien de moments par semaine pour réviser ? Je peux t'aider à répartir compréhension orale, compréhension écrite, expression écrite et expression orale selon ton horaire."
       }
     }
   ]
