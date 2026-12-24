@@ -2,13 +2,14 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <title>Atelier TCF Canada — Revue Lot #01</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A212E' stroke='%2337455E' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='21' font-weight='800' fill='%23E4A93C'%3ETCF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,35 +17,55 @@
     <div class="topbar-inner">
       <div class="brand-cluster">
         <span class="brand-mark" aria-hidden="true">TCF</span>
-        <div>
-          <p class="brand-title" data-i18n="brandTitle">Atelier TCF Canada</p>
+        <div class="brand-text">
+          <p class="brand-title">
+            <span class="brand-title-full" data-i18n="brandTitle">Atelier TCF Canada</span>
+            <span class="brand-title-short" dir="ltr">tcf-canada.net</span>
+          </p>
           <p class="brand-sub" data-i18n="brandSub">Espace privé de validation · tcf-canada.net</p>
         </div>
       </div>
       <div class="topbar-actions">
         <span class="batch-pill" id="batchStatusPill" data-i18n="batchPill">Lot #01 · 9 vidéos</span>
-        <a href="dl/" class="topbar-dl-link" data-i18n="installStudio">Installer le Studio</a>
         <div class="lang-switch" role="group" aria-label="Langue">
           <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
-          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">الدارجة</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">
+            <span class="lang-label-full">الدارجة</span>
+            <span class="lang-label-short">دارجة</span>
+          </button>
         </div>
+        <a href="dl/" class="topbar-dl-link" aria-label="Installer le Studio (/dl/)" title="Kit /dl/">
+          <svg class="dl-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span class="dl-label-full" data-i18n="installStudio">Installer le Studio</span>
+          <span class="dl-label-short" dir="ltr">Kit</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <section class="hero" aria-labelledby="heroHeading">
-      <div class="hero-copy">
+    <section class="hero" id="heroSection" aria-labelledby="heroHeading">
+      <div class="hero-head-row">
         <h1 id="heroHeading" class="hero-title" data-i18n="heroTitle">Salle de revue du Lot #01</h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          Parcourez les 9 vidéos organiques (Yassine, Coach Karim, Claire), copiez les légendes et réponses prêtes à l'emploi, puis validez ou laissez vos notes pour le montage.
-        </p>
+        <button type="button" class="hero-toggle" id="heroToggleBtn" aria-expanded="false" aria-controls="heroDetails" data-i18n="heroInfoBtn">Infos</button>
       </div>
-      <div class="facts-strip" id="factsStrip" aria-label="Chiffres vérifiés tcf-canada.net"></div>
+      <div class="hero-details" id="heroDetails">
+        <div class="hero-copy">
+          <p class="hero-lead" data-i18n="heroLead">
+            Parcourez les 9 vidéos organiques (Yassine, Coach Karim, Claire), copiez les légendes et réponses prêtes à l'emploi, puis validez ou laissez vos notes pour le montage.
+          </p>
+        </div>
+        <div class="facts-strip" id="factsStrip" aria-label="Chiffres vérifiés tcf-canada.net"></div>
+      </div>
     </section>
 
     <section class="toolbar" aria-label="Filtres">
-      <div class="filter-group" id="personaFilters" role="group" aria-label="Filtrer par persona"></div>
+      <div class="filter-group filter-group--primary" id="personaFilters" role="group" aria-label="Filtrer par disponibilité ou persona"></div>
+      <span class="toolbar-sep" aria-hidden="true"></span>
       <div class="filter-group filter-group--status" id="reviewFilters" role="group" aria-label="Filtrer par statut"></div>
     </section>
 
@@ -67,24 +88,27 @@
 
   <aside class="review-bar" aria-label="Barre de validation">
     <div class="review-bar-inner">
-      <div class="review-counters" dir="ltr">
-        <span class="counter counter--approved">
-          <strong id="countApproved">0</strong>
-          <span data-i18n="counterApproved">Approuvées</span>
-        </span>
-        <span class="counter counter--revision">
-          <strong id="countRevision">0</strong>
-          <span data-i18n="counterRevision">Révisions</span>
-        </span>
-        <span class="counter counter--notes">
-          <strong id="countNotes">0</strong>
-          <span data-i18n="counterNotes">Notes</span>
-        </span>
+      <div class="review-bar-meta">
+        <div class="review-counters" dir="ltr">
+          <span class="counter counter--approved">
+            <strong id="countApproved">0</strong>
+            <span class="counter-label" data-i18n="counterApproved">Approuvées</span>
+          </span>
+          <span class="counter counter--revision">
+            <strong id="countRevision">0</strong>
+            <span class="counter-label" data-i18n="counterRevision">Révisions</span>
+          </span>
+          <span class="counter counter--notes">
+            <strong id="countNotes">0</strong>
+            <span class="counter-label" data-i18n="counterNotes">Notes</span>
+          </span>
+        </div>
+        <span class="sync-pill sync-pill--local" id="syncStatusPill" data-sync-state="local">Mode local</span>
       </div>
       <div class="review-actions">
-        <button type="button" class="btn btn-subtle" id="copySummaryBtn" data-i18n="copySummary">Copier le bilan</button>
-        <button type="button" class="btn btn-subtle" id="exportJsonBtn" data-i18n="exportJson">Exporter JSON</button>
-        <button type="button" class="btn btn-accent" id="sendWhatsappBtn" data-i18n="sendWhatsapp">Envoyer sur WhatsApp</button>
+        <button type="button" class="btn btn-subtle btn-copy-summary" id="copySummaryBtn" data-i18n="copySummary">Copier le bilan</button>
+        <button type="button" class="btn btn-subtle btn-export-json" id="exportJsonBtn" data-i18n="exportJson">Exporter JSON</button>
+        <button type="button" class="btn btn-accent btn-whatsapp" id="sendWhatsappBtn" data-i18n="sendWhatsapp">Envoyer sur WhatsApp</button>
       </div>
     </div>
   </aside>

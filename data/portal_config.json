@@ -8,5 +8,5 @@
   "client_sales_whatsapp": "+33 6 03 58 20 21",
   "default_language": "fr",
   "reviewer_label": "tcf-canada.net owner",
-  "webhook_url": null
+  "webhook_url": "https://viujkyqvvxvrrqkhtyzb.supabase.co/functions/v1/feedback"
 }
