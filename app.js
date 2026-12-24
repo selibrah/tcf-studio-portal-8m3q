@@ -4,39 +4,105 @@
   const STORAGE_KEY = "tcf_studio_portal_review_v1";
   const OUTBOX_STORAGE_KEY = "tcf_inbox_outbox_v1";
   const DELIVERY_STORAGE_KEY = "tcf_studio_portal_delivery_v1";
+  const GLOBAL_FEEDBACK_VIDEO_ID = "TCF_B01_CLAIRE_GLOBAL";
   const NOTE_MAX_LEN = 2000;
   const OUTBOX_MAX_ITEMS = 200;
   const AUTO_SEND_DEBOUNCE_MS = 2500;
+  const CHIP_BATCH_DEBOUNCE_MS = 600;
   const VALID_STATUSES = new Set(["approved", "revision_requested", "pending"]);
+  const VALID_MOODS = new Set(["parfait", "tres_bien", "presque", "a_refaire"]);
+  const ASPECT_KEYS = ["hook", "voice", "subtitles", "offer_cta"];
+  const MAX_QUICK_TAGS = 20;
+  const MAX_TIMESTAMPS = 25;
+  const MAX_TIMESTAMP_SEC = 600;
+  const SAFE_TAG_RE = /^[a-z0-9_-]{2,48}$/;
+  const TIMESTAMP_LABEL_RE = /^\d{1,2}:\d{2}$/;
+
+  const MOOD_OPTIONS = [
+    { id: "parfait", rating: 5, emoji: "🔥", fr: "Parfait", ar: "ناضي" },
+    { id: "tres_bien", rating: 4, emoji: "👍", fr: "Très bien", ar: "مزيان بزاف" },
+    { id: "presque", rating: 3, emoji: "🔧", fr: "Presque", ar: "قريب" },
+    { id: "a_refaire", rating: 1, emoji: "🔄", fr: "À refaire", ar: "خاصو يتعاود" },
+  ];
+
+  const MOOD_BY_ID = Object.fromEntries(MOOD_OPTIONS.map((m) => [m.id, m]));
+
+  const ASPECT_PILLARS = [
+    { key: "hook", fr: "Accroche 3s", ar: "البداية 3 ثوانٍ" },
+    { key: "voice", fr: "Voix & Accent", ar: "الصوت واللكنة" },
+    { key: "subtitles", fr: "Sous-titres", ar: "السوطيتر" },
+    { key: "offer_cta", fr: "Offre / CTA", ar: "العرض / CTA" },
+  ];
+
+  const FEEDBACK_QUICK_TAGS = [
+    // Points forts (Love)
+    { id: "hook_strong", group: "love", emoji: "🔥", fr: "Accroche forte", ar: "بداية واعرة" },
+    { id: "voice_natural", group: "love", emoji: "🎙️", fr: "Voix très naturelle", ar: "صوت طبيعي بزاف" },
+    { id: "look_claire_ok", group: "love", emoji: "👩", fr: "Look Claire validé", ar: "ستايل كلير زوين" },
+    { id: "subtitles_clear", group: "love", emoji: "📝", fr: "Sous-titres lisibles", ar: "الكتابة واضحة" },
+    { id: "offer_clear", group: "love", emoji: "💰", fr: "Offre claire", ar: "العرض واضح" },
+    { id: "ready_to_publish", group: "love", emoji: "🚀", fr: "Prêt à publier", ar: "جاهزة للنشر" },
+    // À ajuster (Tweak)
+    { id: "more_dynamic", group: "tweak", emoji: "⚡", fr: "Plus dynamique", ar: "ديناميك كثر" },
+    { id: "shorter", group: "tweak", emoji: "✂️", fr: "Plus court", ar: "قصر شوية" },
+    { id: "adjust_script", group: "tweak", emoji: "🗣️", fr: "Ajuster le script", ar: "عدل السكريبت" },
+    { id: "adjust_subtitles", group: "tweak", emoji: "💬", fr: "Ajuster sous-titres", ar: "عدل السوطيتر" },
+    { id: "adjust_cta_price", group: "tweak", emoji: "🎯", fr: "Modifier CTA / prix", ar: "بدل CTA / الثمن" },
+    { id: "add_whatsapp", group: "tweak", emoji: "📱", fr: "Ajouter WhatsApp", ar: "زيد واتساب" },
+    { id: "test_other_hook", group: "tweak", emoji: "🔁", fr: "Tester autre accroche", ar: "جرب بداية أخرى" },
+  ];
+
+  const GLOBAL_DIRECTION_TAGS = [
+    { id: "more_claire_videos", emoji: "👩", fr: "Plus de vidéos Claire", ar: "فيديوهات كثر ديال كلير" },
+    { id: "focus_free_3_series", emoji: "🎁", fr: "Pousser les 3 séries gratuites", ar: "بين 3 سلاسل فابور" },
+    { id: "focus_whatsapp", emoji: "📱", fr: "Plus d'appels WhatsApp", ar: "زيد واتساب كثر" },
+    { id: "tone_more_pro", emoji: "🎓", fr: "Ton plus pro", ar: "أسلوب بروفيسيونيل كثر" },
+    { id: "tone_more_warm", emoji: "☀️", fr: "Ton plus chaleureux", ar: "أسلوب قريب ودافئ" },
+    { id: "ready_next_batch", emoji: "🚀", fr: "OK pour le prochain lot", ar: "موافق على الدفعة الجاية" },
+  ];
+
+  const NOTE_STARTERS = [
+    { id: "ok_as_is", emoji: "✅", fr: "Validé tel quel", ar: "مزيان هكا" },
+    { id: "cut_end", emoji: "✂️", fr: "Coupe la fin", ar: "قطع اللخر" },
+    { id: "change_text", emoji: "💬", fr: "Change le texte affiché", ar: "بدل النص اللي كيبان" },
+    { id: "highlight_free", emoji: "🎯", fr: "Mets plus en avant les 3 séries gratuites", ar: "بين 3 سلاسل فابور كثر" },
+  ];
 
   const I18N = {
     fr: {
-      brandTitle: "Atelier TCF Canada",
-      brandSub: "Espace privé de validation · tcf-canada.net",
-      batchPill: "Lot #01 · 9 vidéos",
-      installStudio: "Installer le Studio",
-      heroTitle: "Revue Lot #01",
+      brandTitle: "tcf-canada.net",
+      brandSub: "Studio de validation · Claire",
+      batchPill: "Claire · 1 prête",
+      installStudio: "Kit autonome (/dl/)",
+      heroTitle: "Revue de Claire",
+      heroSub: "Regardez, cliquez, validez — vos retours arrivent en direct au studio.",
       heroInfoBtn: "Infos",
       heroLead:
-        "Parcourez les 9 vidéos organiques (Yassine, Coach Karim, Claire), copiez les légendes et réponses prêtes à l'emploi, puis validez ou laissez vos notes pour le montage.",
+        "Donnez votre avis en quelques secondes avec les boutons rapides, les étoiles, le marquage de seconde ou la dictée vocale. Chaque clic s'enregistre et s'envoie automatiquement.",
       renderNotice:
-        "État réel des médias : les 9 scripts, légendes et storyboards [A→B→C] sont prêts. Les rendus MP4 1080p démarreront dès la connexion du compte Google Flow dédié.",
+        "Vidéo prête en haut pour validation immédiate. Les deux scripts suivants préparent le prochain tournage de Claire.",
       complianceFooter:
         "Plateforme indépendante de préparation au TCF Canada — non affiliée à France Éducation international (FEI) ni à Immigration, Réfugiés et Citoyenneté Canada (IRCC). Aucun score, visa ou statut de résidence permanente n'est garanti.",
-      counterApproved: "Approuvées",
-      counterRevision: "Révisions",
+      counterApproved: "Validées",
+      counterRevision: "À ajuster",
       counterNotes: "Notes",
       copySummary: "Copier le bilan",
       exportJson: "Exporter JSON",
-      sendWhatsapp: "WhatsApp",
+      sendWhatsapp: "Envoyer sur WhatsApp",
       readyFilter: "Prêtes",
+      readyFilterClaire: "Vidéo prête",
       allPersonas: "Toutes",
+      allClaire: "Toutes Claire",
+      upcomingFilter: "Scripts à venir",
       statusAll: "Tous statuts",
-      statusApproved: "Approuvées",
+      statusApproved: "Validées",
       statusRevision: "À revoir",
+      statusRevisionClaire: "À ajuster",
       statusPending: "En attente",
-      awaitingRender: "Script prêt · Flow 4A",
+      awaitingRender: "Script prêt — prochain tournage",
       renderedReady: "MP4 1080p prêt",
+      upcomingClaireTitle: "Prochaines vidéos de Claire",
+      upcomingClaireSub: "Scripts prêts — validez l'angle ou ajustez avant le tournage.",
       openStoryboard: "Storyboard [A→B→C]",
       downloadMp4: "Télécharger MP4",
       captionsDrawer: "Légendes & Hashtags (IG · TT · FB)",
@@ -49,12 +115,25 @@
       replySkeptic: "Réponse Sceptique",
       replyWa: "Ouverture WhatsApp",
       copyBtn: "Copier",
-      approveBtn: "✓ Approuver",
-      reviseBtn: "↺ Révision",
-      notePlaceholder: "Votre note pour le montage, le script ou le ton…",
-      saveSendBtn: "Enregistrer & Envoyer",
+      approveBtn: "✓ Valider",
+      reviseBtn: "↺ Demander une modif",
+      moodLabel: "Votre ressenti rapide",
+      pillarsLabel: "Vote rapide sur 4 points",
+      lovesLabel: "Points forts",
+      tweaksLabel: "À ajuster",
+      markTsPrefix: "Marquer",
+      micStart: "Dicter",
+      micListening: "Écoute en cours…",
+      micError: "Dictée indisponible sur cet appareil.",
+      notePlaceholder: "Ajoutez une note précise pour le montage ou le script…",
+      saveSendBtn: "Envoyer mon retour",
+      globalTitle: "Avis global sur Claire & la direction",
+      globalSub: "Une note rapide pour orienter les prochaines vidéos de Claire.",
+      globalDirLabel: "Direction souhaitée",
+      globalPlaceholder: "Un commentaire global sur le style, le ton, le rythme ou les prochains sujets de Claire…",
+      globalSendBtn: "Envoyer mon avis global",
       savedPrefix: "Enregistré",
-      notSaved: "Sauvegarde locale automatique",
+      notSaved: "Envoi automatique à chaque clic",
       deliverySending: "Envoi...",
       deliverySentPrefix: "✓ Envoyé au Studio",
       deliveryQueued: "Hors ligne — en file d'attente",
@@ -74,38 +153,46 @@
       exportedOk: "Sauvegarde JSON téléchargée ✓",
       exportedAndFlushed: "Sauvegarde JSON téléchargée · file synchronisée ✓",
       exportedQueuePending: "Sauvegarde JSON téléchargée · file en attente",
-      sentToast: "Envoyé au Studio",
+      sentToast: "✓ Envoyé au Studio",
       queuedToast: "Hors ligne — mis en file d'attente",
       savedLocalToast: "Enregistré localement",
       flushedToast: "Synchronisé avec le Studio",
+      tsAddedToast: "Seconde marquée",
     },
     ar: {
-      brandTitle: "أستوديو TCF Canada",
-      brandSub: "فضاء خاص للمراجعة · tcf-canada.net",
-      batchPill: "الدفعة #01 · 9 فيديوهات",
-      installStudio: "تحميل السيستيم",
-      heroTitle: "مراجعة الدفعة #01",
+      brandTitle: "tcf-canada.net",
+      brandSub: "أستوديو المراجعة · كلير",
+      batchPill: "كلير · 1 جاهزة",
+      installStudio: "Kit مستقل (/dl/)",
+      heroTitle: "مراجعة كلير",
+      heroSub: "تفرج، كليكي، ووافق — الفيدباك ديالك كيوصل مباشرة للاستوديو.",
       heroInfoBtn: "معلومات",
       heroLead:
-        "راجع الفيديوهات التسعة ديال ياسين وكوتش كريم وكلير، نسخ النصوص والردود بضغطة وحدة، وعطي الموافقة أو ملاحظاتك على كل فيديو.",
+        "عطي رأيك فثواني بالأزرار السريعة، النجوم، تعليم الثانية فالفيديو أو التسجيل بالصوت. كل كليك كيتسجل ويتصيفط بوحدو.",
       renderNotice:
-        "الحالة الحقيقية للميديا: السكريبتات والستوريبورد [A→B→C] والنصوص كلها واجدة. رندر MP4 1080p غادي يبدأ مباشرة ملي يتوصل حساب Google Flow المعزول.",
+        "الفيديو الجاهز كاين لفوق للمراجعة الفورية. وجوج سكريبتات جايين واجدين للتصوير المقبل ديال كلير.",
       complianceFooter:
         "منصة مستقلة للتحضير لامتحان TCF Canada — غير تابعة لـ France Éducation international (FEI) ولا لـ IRCC. لا توجد أي ضمانة لنقطة أو فيزا أو إقامة دائمة.",
       counterApproved: "موافق عليها",
-      counterRevision: "تعديلات",
+      counterRevision: "خاصها تعديل",
       counterNotes: "ملاحظات",
       copySummary: "نسخ الملخص",
       exportJson: "JSON",
       sendWhatsapp: "واتساب",
       readyFilter: "جاهزة",
+      readyFilterClaire: "فيديو جاهز",
       allPersonas: "الكل",
+      allClaire: "كامل كلير",
+      upcomingFilter: "سكريبتات جاية",
       statusAll: "جميع الحالات",
       statusApproved: "موافق عليها",
       statusRevision: "تحتاج تعديل",
+      statusRevisionClaire: "خاصها تعديل",
       statusPending: "في الانتظار",
-      awaitingRender: "سكريبت واجد · Flow 4A",
+      awaitingRender: "سكريبت واجد — التصوير الجاي",
       renderedReady: "MP4 1080p واجد",
+      upcomingClaireTitle: "الفيديوهات الجايين ديال كلير",
+      upcomingClaireSub: "سكريبتات واجدة — عطي رأيك قبل التصوير.",
       openStoryboard: "الستوريبورد [A→B→C]",
       downloadMp4: "تحميل MP4",
       captionsDrawer: "الكابشن والهاشتاجات (IG · TT · FB)",
@@ -119,11 +206,24 @@
       replyWa: "افتتاحية واتساب",
       copyBtn: "نسخ",
       approveBtn: "✓ موافق",
-      reviseBtn: "↺ تعديل",
-      notePlaceholder: "كتب ملاحظتك على المونتاج أو السكريبت أو الأسلوب…",
-      saveSendBtn: "حفظ وإرسال",
+      reviseBtn: "↺ طلب تعديل",
+      moodLabel: "التقييم السريع",
+      pillarsLabel: "تصويت سريع على 4 نقط",
+      lovesLabel: "نقط القوة",
+      tweaksLabel: "شنو خاصو يتبدل",
+      markTsPrefix: "علّم",
+      micStart: "سجل بالصوت",
+      micListening: "كنسمعك دابا…",
+      micError: "التسجيل بالصوت ما خدامش فهاد الجهاز.",
+      notePlaceholder: "كتب ملاحظتك على المونتاج أو السكريبت…",
+      saveSendBtn: "إرسال الفيدباك",
+      globalTitle: "رأيك العام على كلير والاتجاه",
+      globalSub: "ملاحظة سريعة باش نوجهو الفيديوهات الجايين ديال كلير.",
+      globalDirLabel: "الاتجاه المطلوب",
+      globalPlaceholder: "شي ملاحظة عامة على الستايل، الأسلوب، الرتم أو المواضيع الجاية ديال كلير…",
+      globalSendBtn: "إرسال رأيي العام",
       savedPrefix: "تم الحفظ",
-      notSaved: "حفظ تلقائي محلي",
+      notSaved: "إرسال تلقائي مع كل كليك",
       deliverySending: "جاري الإرسال...",
       deliverySentPrefix: "✓ وصل للاستوديو",
       deliveryQueued: "بدون أنترنت — فلائحة الانتظار",
@@ -143,16 +243,18 @@
       exportedOk: "تم تحميل نسخة JSON ✓",
       exportedAndFlushed: "تم تحميل نسخة JSON · تمت مزامنة اللائحة ✓",
       exportedQueuePending: "تم تحميل نسخة JSON · الإرسال في الانتظار",
-      sentToast: "وصل للاستوديو",
+      sentToast: "✓ وصل للاستوديو",
       queuedToast: "بدون أنترنت — تضاف للائحة الانتظار",
       savedLocalToast: "محفوظ محلياً",
       flushedToast: "تمت المزامنة مع الاستوديو",
+      tsAddedToast: "تعلّمت الثانية",
     },
   };
 
   const state = {
     lang: "fr",
     readyOnly: false,
+    upcomingOnly: false,
     personaFilter: "all",
     statusFilter: "all",
     platformByVideo: {},
@@ -162,6 +264,8 @@
       client_sales_whatsapp: "+33 6 03 58 20 21",
       reviewer_label: "tcf-canada.net owner",
       webhook_url: null,
+      portal_focus_mode: "claire_only",
+      portal_visible_personas: ["claire"],
     },
     reviews: {},
     deliveryByVideo: {},
@@ -169,9 +273,12 @@
     lastTriggerEl: null,
     isFlushing: false,
     pendingFlush: false,
+    activeMicVideoId: null,
+    activeRecognition: null,
   };
 
   const noteDebounceTimers = {};
+  const chipDebounceTimers = {};
 
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.fr[key] || key;
@@ -182,6 +289,17 @@
       return window && window.localStorage ? window.localStorage : null;
     } catch (_err) {
       return null;
+    }
+  }
+
+  function supportsSpeechRecognition() {
+    try {
+      return Boolean(
+        typeof window !== "undefined" &&
+          (window.SpeechRecognition || window.webkitSpeechRecognition)
+      );
+    } catch (_err) {
+      return false;
     }
   }
 
@@ -205,6 +323,89 @@
     } catch (_err) {
       return false;
     }
+  }
+
+  function emptyAspectVotes() {
+    return { hook: null, voice: null, subtitles: null, offer_cta: null };
+  }
+
+  function formatTimestampLabel(seconds) {
+    const num = Number(seconds);
+    const total = Number.isFinite(num) && num >= 0 ? Math.floor(num) : 0;
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function sanitizeRating(val) {
+    if (val === null || val === undefined || typeof val === "boolean") return null;
+    const num = Number(val);
+    if (!Number.isInteger(num) || num < 1 || num > 5) return null;
+    return num;
+  }
+
+  function sanitizeMood(val) {
+    if (typeof val !== "string") return null;
+    const norm = val.trim().toLowerCase();
+    return VALID_MOODS.has(norm) ? norm : null;
+  }
+
+  function sanitizeQuickTags(tags) {
+    if (!Array.isArray(tags)) return [];
+    const seen = new Set();
+    const out = [];
+    for (let i = 0; i < tags.length; i += 1) {
+      if (typeof tags[i] !== "string") continue;
+      const norm = tags[i].trim().toLowerCase();
+      if (!SAFE_TAG_RE.test(norm) || seen.has(norm)) continue;
+      seen.add(norm);
+      out.push(norm);
+      if (out.length >= MAX_QUICK_TAGS) break;
+    }
+    return out;
+  }
+
+  function sanitizeAspectVotes(raw) {
+    const out = emptyAspectVotes();
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    ASPECT_KEYS.forEach((k) => {
+      const v = raw[k];
+      out[k] = v === "up" || v === "down" ? v : null;
+    });
+    return out;
+  }
+
+  function sanitizeTimestamps(raw) {
+    if (!Array.isArray(raw)) return [];
+    const bySec = new Map();
+    raw.forEach((item) => {
+      const isObj = Boolean(item && typeof item === "object" && !Array.isArray(item));
+      const secVal = typeof item === "number" ? item : isObj ? item.sec : undefined;
+      if (typeof secVal === "boolean" || secVal === null || secVal === undefined || secVal === "") return;
+      const n = Number(secVal);
+      if (!Number.isFinite(n) || n < 0 || n > MAX_TIMESTAMP_SEC) return;
+      const explicitLabel = isObj ? item.label : undefined;
+      if (explicitLabel !== undefined && (typeof explicitLabel !== "string" || !TIMESTAMP_LABEL_RE.test(explicitLabel))) {
+        return;
+      }
+      const sec = Math.floor(n);
+      const label = formatTimestampLabel(sec);
+      if (!TIMESTAMP_LABEL_RE.test(label)) return;
+      if (!bySec.has(sec)) {
+        bySec.set(sec, { sec, label });
+      }
+    });
+    return Array.from(bySec.values())
+      .sort((a, b) => a.sec - b.sec)
+      .slice(0, MAX_TIMESTAMPS);
+  }
+
+  function moodForRating(rating) {
+    if (rating === 5) return "parfait";
+    if (rating === 4) return "tres_bien";
+    if (rating === 3) return "presque";
+    if (rating === 1 || rating === 2) return "a_refaire";
+    return null;
   }
 
   function loadReviews() {
@@ -252,7 +453,29 @@
   }
 
   function getReview(videoId) {
-    return state.reviews[videoId] || { status: "pending", note: "", updated_at: null };
+    const raw = state.reviews[videoId];
+    if (!raw || typeof raw !== "object") {
+      return {
+        status: "pending",
+        note: "",
+        rating: null,
+        mood: null,
+        quick_tags: [],
+        aspect_votes: emptyAspectVotes(),
+        timestamps: [],
+        updated_at: null,
+      };
+    }
+    return {
+      status: VALID_STATUSES.has(raw.status) ? raw.status : "pending",
+      note: typeof raw.note === "string" ? raw.note : "",
+      rating: sanitizeRating(raw.rating),
+      mood: sanitizeMood(raw.mood),
+      quick_tags: sanitizeQuickTags(raw.quick_tags),
+      aspect_votes: sanitizeAspectVotes(raw.aspect_votes),
+      timestamps: sanitizeTimestamps(raw.timestamps),
+      updated_at: raw.updated_at || null,
+    };
   }
 
   function clampNote(note) {
@@ -265,10 +488,17 @@
     state.reviews[videoId] = {
       status: patch.status !== undefined && VALID_STATUSES.has(patch.status) ? patch.status : prev.status,
       note: nextNote,
+      rating: patch.rating !== undefined ? sanitizeRating(patch.rating) : prev.rating,
+      mood: patch.mood !== undefined ? sanitizeMood(patch.mood) : prev.mood,
+      quick_tags: patch.quick_tags !== undefined ? sanitizeQuickTags(patch.quick_tags) : prev.quick_tags,
+      aspect_votes:
+        patch.aspect_votes !== undefined ? sanitizeAspectVotes(patch.aspect_votes) : prev.aspect_votes,
+      timestamps: patch.timestamps !== undefined ? sanitizeTimestamps(patch.timestamps) : prev.timestamps,
       updated_at: new Date().toISOString(),
     };
     persistReviews();
     updateCounters();
+    return state.reviews[videoId];
   }
 
   let toastTimer = null;
@@ -348,6 +578,50 @@
     return false;
   }
 
+  function filterVisibleVideos(videos, config) {
+    if (!Array.isArray(videos)) return [];
+    const cfg = config && typeof config === "object" ? config : {};
+    if (Array.isArray(cfg.portal_visible_personas)) {
+      const normalized = cfg.portal_visible_personas
+        .filter((p) => typeof p === "string")
+        .map((p) => p.trim().toLowerCase())
+        .filter(Boolean);
+      if (normalized.includes("all") || normalized.includes("*")) {
+        return videos.slice();
+      }
+      if (normalized.length > 0) {
+        const allowSet = new Set(normalized);
+        return videos.filter((v) => v && allowSet.has(String(v.persona_id || "").trim().toLowerCase()));
+      }
+      if (cfg.portal_focus_mode === "claire_only") {
+        return videos.filter((v) => v && String(v.persona_id || "").trim().toLowerCase() === "claire");
+      }
+      return videos.slice();
+    }
+    if (cfg.portal_focus_mode === "claire_only") {
+      return videos.filter((v) => v && String(v.persona_id || "").trim().toLowerCase() === "claire");
+    }
+    return videos.slice();
+  }
+
+  function isClaireOnlyMode(config) {
+    const cfg = config || state.config || {};
+    if (Array.isArray(cfg.portal_visible_personas)) {
+      const norm = cfg.portal_visible_personas
+        .filter((p) => typeof p === "string")
+        .map((p) => p.trim().toLowerCase())
+        .filter(Boolean);
+      if (norm.length === 1 && norm[0] === "claire") return true;
+      if (norm.length > 0) return false;
+    }
+    return cfg.portal_focus_mode === "claire_only";
+  }
+
+  function getVisibleVideos() {
+    if (!state.data || !Array.isArray(state.data.videos)) return [];
+    return filterVisibleVideos(state.data.videos, state.config);
+  }
+
   function sortVideosPlayableFirst(videos) {
     if (!Array.isArray(videos)) return [];
     return videos
@@ -390,6 +664,13 @@
       reviewer: reviewer || "tcf-canada.net owner",
       client_timestamp: nowDate.toISOString(),
       portal_lang: lang,
+      rating: sanitizeRating(input.rating),
+      mood: sanitizeMood(input.mood),
+      quick_tags: sanitizeQuickTags(input.quick_tags !== undefined ? input.quick_tags : input.quickTags),
+      aspect_votes: sanitizeAspectVotes(
+        input.aspect_votes !== undefined ? input.aspect_votes : input.aspectVotes
+      ),
+      timestamps: sanitizeTimestamps(input.timestamps),
     };
   }
 
@@ -419,16 +700,18 @@
     const webhookUrl = options.webhookUrl !== undefined ? options.webhookUrl : state.config.webhook_url;
     const onEventSent = typeof options.onEventSent === "function" ? options.onEventSent : null;
     const onEventFailed = typeof options.onEventFailed === "function" ? options.onEventFailed : null;
+    const onEventDropped = typeof options.onEventDropped === "function" ? options.onEventDropped : null;
 
     const queue = readOutbox(storage);
     if (queue.length === 0) {
-      return { ok: true, sent: 0, remaining: 0, skipped: false };
+      return { ok: true, sent: 0, dropped: 0, remaining: 0, skipped: false };
     }
     if (!isSafeWebhookUrl(webhookUrl) || typeof fetchFn !== "function") {
-      return { ok: false, sent: 0, remaining: queue.length, skipped: true, reason: "no_webhook_url" };
+      return { ok: false, sent: 0, dropped: 0, remaining: queue.length, skipped: true, reason: "no_webhook_url" };
     }
 
     let sent = 0;
+    let dropped = 0;
     let remainingQueue = queue.slice();
 
     for (let i = 0; i < queue.length; i += 1) {
@@ -441,11 +724,20 @@
           body: JSON.stringify(evt),
         });
         if (!resp || !resp.ok) {
-          const statusErr = new Error(`HTTP_${resp ? resp.status : "NO_RESPONSE"}`);
+          const status = resp ? resp.status : null;
+          const statusErr = new Error(`HTTP_${status !== null && status !== undefined ? status : "NO_RESPONSE"}`);
+          if (status === 400 || status === 413) {
+            dropped += 1;
+            remainingQueue = remainingQueue.filter((item) => item && item.event_id !== evt.event_id);
+            writeOutbox(storage, remainingQueue);
+            if (onEventDropped) onEventDropped(evt, statusErr);
+            continue;
+          }
           if (onEventFailed) onEventFailed(evt, statusErr);
           return {
             ok: false,
             sent,
+            dropped,
             remaining: remainingQueue.length,
             skipped: false,
             error: statusErr.message,
@@ -461,6 +753,7 @@
         return {
           ok: false,
           sent,
+          dropped,
           remaining: remainingQueue.length,
           skipped: false,
           error: err && err.message ? err.message : "NETWORK_ERROR",
@@ -468,7 +761,7 @@
       }
     }
 
-    return { ok: true, sent, remaining: 0, skipped: false };
+    return { ok: true, sent, dropped, remaining: remainingQueue.length, skipped: false };
   }
 
   function buildWhatsappUrl(rawNumber, message) {
@@ -488,6 +781,20 @@
     } catch (_err) {
       return "";
     }
+  }
+
+  function hasAnyFeedback(rev) {
+    if (!rev) return false;
+    if (rev.status && rev.status !== "pending") return true;
+    if (rev.note && rev.note.trim().length > 0) return true;
+    if (rev.rating !== null && rev.rating !== undefined) return true;
+    if (rev.mood) return true;
+    if (Array.isArray(rev.quick_tags) && rev.quick_tags.length > 0) return true;
+    if (Array.isArray(rev.timestamps) && rev.timestamps.length > 0) return true;
+    if (rev.aspect_votes && ASPECT_KEYS.some((k) => rev.aspect_votes[k] === "up" || rev.aspect_votes[k] === "down")) {
+      return true;
+    }
+    return false;
   }
 
   function formatDeliveryLabel(videoId) {
@@ -514,7 +821,7 @@
     }
     const rev = getReview(videoId);
     if (!isSafeWebhookUrl(state.config.webhook_url)) {
-      if (rev.updated_at || rev.status !== "pending" || (rev.note && rev.note.trim())) {
+      if (rev.updated_at || hasAnyFeedback(rev)) {
         const hhmm = formatShortTime(rev.updated_at);
         return {
           cls: "is-local",
@@ -600,6 +907,23 @@
             updateCardDeliveryUi(evt.video_id);
           }
         },
+        onEventDropped: (evt, err) => {
+          if (typeof console !== "undefined" && typeof console.warn === "function") {
+            console.warn("Dropped invalid outbox event", evt && evt.event_id, err && err.message);
+          }
+          if (evt && evt.video_id) {
+            const remainingForVideo = readOutbox(safeStorage()).some((item) => item && item.video_id === evt.video_id);
+            if (remainingForVideo) {
+              state.deliveryByVideo[evt.video_id] = { state: "queued", at: evt.client_timestamp || null };
+            } else if (
+              state.deliveryByVideo[evt.video_id] &&
+              state.deliveryByVideo[evt.video_id].state === "queued"
+            ) {
+              delete state.deliveryByVideo[evt.video_id];
+            }
+            updateCardDeliveryUi(evt.video_id);
+          }
+        },
       });
     } finally {
       state.isFlushing = false;
@@ -636,6 +960,11 @@
       note: trimmedNote,
       reviewer: state.config.reviewer_label || "tcf-canada.net owner",
       portalLang: state.lang,
+      rating: rev.rating,
+      mood: rev.mood,
+      quick_tags: rev.quick_tags,
+      aspect_votes: rev.aspect_votes,
+      timestamps: rev.timestamps,
     });
 
     enqueueOutboxEvent(safeStorage(), evt);
@@ -666,6 +995,22 @@
     }
   }
 
+  function clearChipTimer(videoId) {
+    if (chipDebounceTimers[videoId]) {
+      window.clearTimeout(chipDebounceTimers[videoId]);
+      delete chipDebounceTimers[videoId];
+    }
+  }
+
+  function scheduleBatchedSend(videoId, cardEl) {
+    clearChipTimer(videoId);
+    chipDebounceTimers[videoId] = window.setTimeout(() => {
+      delete chipDebounceTimers[videoId];
+      clearNoteTimer(videoId);
+      sendFeedbackEvent(videoId, { cardEl, toast: false });
+    }, CHIP_BATCH_DEBOUNCE_MS);
+  }
+
   function flushNoteIfDirty(videoId, cardEl) {
     clearNoteTimer(videoId);
     const currentNote = clampNote(getReview(videoId).note);
@@ -677,19 +1022,33 @@
   function updateHeaderReadiness() {
     const pill = document.getElementById("batchStatusPill");
     if (!pill || !state.data) return;
-    const videos = Array.isArray(state.data.videos) ? state.data.videos : [];
+    const textEl = (pill.querySelector && pill.querySelector("#batchStatusText")) || pill;
+    const videos = getVisibleVideos();
     const totalCount = videos.length;
     const renderedCount = videos.filter((v) => isSafeMediaUrl(v.video_url)).length;
+    const claireOnly = isClaireOnlyMode();
+
     if (renderedCount > 0) {
-      pill.textContent =
-        state.lang === "ar"
-          ? `${renderedCount}/${totalCount} جاهزة`
-          : `${renderedCount}/${totalCount} Prêtes`;
+      if (claireOnly) {
+        textEl.textContent =
+          state.lang === "ar"
+            ? `كلير · ${renderedCount} جاهزة`
+            : `Claire · ${renderedCount} prête${renderedCount > 1 ? "s" : ""}`;
+      } else {
+        textEl.textContent =
+          state.lang === "ar"
+            ? `${renderedCount}/${totalCount} جاهزة`
+            : `${renderedCount}/${totalCount} Prêtes`;
+      }
       if (pill.classList && typeof pill.classList.toggle === "function") {
         pill.classList.toggle("is-live", true);
       }
     } else {
-      pill.textContent = t("batchPill");
+      textEl.textContent = claireOnly
+        ? state.lang === "ar"
+          ? `كلير · ${totalCount} سكريبت`
+          : `Claire · ${totalCount} scripts`
+        : t("batchPill");
       if (pill.classList && typeof pill.classList.toggle === "function") {
         pill.classList.toggle("is-live", false);
       }
@@ -700,9 +1059,17 @@
     const notice = document.getElementById("renderNotice");
     const noticeText = document.getElementById("renderNoticeText");
     if (!notice || !noticeText) return;
-    const videos = state.data && Array.isArray(state.data.videos) ? state.data.videos : [];
+    const videos = getVisibleVideos();
     const totalCount = videos.length;
     const renderedCount = videos.filter((v) => isSafeMediaUrl(v.video_url)).length;
+
+    if (isClaireOnlyMode()) {
+      // Keep the Claire-only top super calm — video plays immediately above the fold
+      notice.hidden = true;
+      updateHeaderReadiness();
+      return;
+    }
+
     if (totalCount > 0 && renderedCount === totalCount) {
       notice.hidden = true;
       updateHeaderReadiness();
@@ -738,7 +1105,7 @@
 
   function renderFacts() {
     const host = document.getElementById("factsStrip");
-    if (!host || !state.data) return;
+    if (!host || !state.data || !state.data.verified_site_facts) return;
     const inv = state.data.verified_site_facts.inventory;
     const prices = state.data.verified_site_facts.pricing_usd;
     const chips = [
@@ -760,11 +1127,65 @@
     const personaHost = document.getElementById("personaFilters");
     const statusHost = document.getElementById("reviewFilters");
     if (!personaHost || !statusHost) return;
-    const videos = Array.isArray(state.data.videos) ? state.data.videos : [];
+    const videos = getVisibleVideos();
     const readyCount = videos.filter((v) => isSafeMediaUrl(v.video_url)).length;
+    const upcomingCount = videos.length - readyCount;
     const revCount = videos.filter((v) => getReview(v.id).status === "revision_requested").length;
 
-    const activePersonas = (state.data.personas || []).filter((p) => p.status === "ACTIVE_BATCH_01");
+    if (isClaireOnlyMode()) {
+      const primaryButtons = [
+        {
+          attr: 'data-quick="ready"',
+          label: `${t("readyFilterClaire")} (${readyCount})`,
+          active: state.readyOnly,
+          extraClass: " filter-pill--ready",
+        },
+        {
+          attr: 'data-persona="all"',
+          label: `${t("allClaire")} (${videos.length})`,
+          active: !state.readyOnly && !state.upcomingOnly && state.statusFilter === "all",
+          extraClass: "",
+        },
+        {
+          attr: 'data-quick="upcoming"',
+          label: `${t("upcomingFilter")} (${upcomingCount})`,
+          active: state.upcomingOnly,
+          extraClass: "",
+        },
+      ];
+      personaHost.innerHTML = primaryButtons
+        .map(
+          (b) =>
+            `<button type="button" class="filter-pill${b.extraClass}${
+              b.active ? " is-active" : ""
+            }" ${b.attr} aria-pressed="${b.active ? "true" : "false"}">${escapeHtml(b.label)}</button>`
+        )
+        .join("");
+
+      const statusButtons = [
+        {
+          id: "revision_requested",
+          label: revCount > 0 ? `${t("statusRevisionClaire")} (${revCount})` : t("statusRevisionClaire"),
+        },
+        { id: "approved", label: t("statusApproved") },
+      ];
+      statusHost.innerHTML = statusButtons
+        .map(
+          (b) =>
+            `<button type="button" class="filter-pill${
+              !state.readyOnly && !state.upcomingOnly && state.statusFilter === b.id ? " is-active" : ""
+            }" data-status="${escapeHtml(b.id)}" aria-pressed="${
+              !state.readyOnly && !state.upcomingOnly && state.statusFilter === b.id ? "true" : "false"
+            }">${escapeHtml(b.label)}</button>`
+        )
+        .join("");
+      return;
+    }
+
+    const visiblePersonaIds = new Set(videos.map((v) => v.persona_id));
+    const activePersonas = (state.data.personas || []).filter(
+      (p) => p.status === "ACTIVE_BATCH_01" && visiblePersonaIds.has(p.id)
+    );
     const primaryButtons = [
       {
         type: "ready",
@@ -777,14 +1198,14 @@
         type: "persona",
         id: "all",
         label: `${t("allPersonas")} (${videos.length})`,
-        active: !state.readyOnly && state.personaFilter === "all" && state.statusFilter === "all",
+        active: !state.readyOnly && !state.upcomingOnly && state.personaFilter === "all" && state.statusFilter === "all",
         extraClass: "",
       },
       ...activePersonas.map((p) => ({
         type: "persona",
         id: p.id,
         label: `${p.name} (${videos.filter((v) => v.persona_id === p.id).length})`,
-        active: !state.readyOnly && state.personaFilter === p.id,
+        active: !state.readyOnly && !state.upcomingOnly && state.personaFilter === p.id,
         extraClass: "",
       })),
     ];
@@ -812,9 +1233,9 @@
       .map(
         (b) =>
           `<button type="button" class="filter-pill${
-            !state.readyOnly && state.statusFilter === b.id ? " is-active" : ""
+            !state.readyOnly && !state.upcomingOnly && state.statusFilter === b.id ? " is-active" : ""
           }" data-status="${escapeHtml(b.id)}" aria-pressed="${
-            !state.readyOnly && state.statusFilter === b.id ? "true" : "false"
+            !state.readyOnly && !state.upcomingOnly && state.statusFilter === b.id ? "true" : "false"
           }">${escapeHtml(b.label)}</button>`
       )
       .join("");
@@ -825,7 +1246,7 @@
     let approved = 0;
     let revision = 0;
     let notes = 0;
-    (state.data.videos || []).forEach((v) => {
+    getVisibleVideos().forEach((v) => {
       const r = getReview(v.id);
       if (r.status === "approved") approved += 1;
       if (r.status === "revision_requested") revision += 1;
@@ -877,198 +1298,420 @@
       .join("");
   }
 
+  function renderTimestampChipsHtml(videoId, timestamps) {
+    if (!Array.isArray(timestamps) || timestamps.length === 0) return "";
+    return timestamps
+      .map(
+        (ts) =>
+          `<span class="ts-chip" dir="ltr">⏱️ ${escapeHtml(ts.label)}<button type="button" class="ts-chip-remove" data-action="remove-ts" data-id="${escapeHtml(
+            videoId
+          )}" data-sec="${escapeHtml(String(ts.sec))}" aria-label="${escapeHtml(
+            state.lang === "ar" ? `حذف ${ts.label}` : `Retirer ${ts.label}`
+          )}">×</button></span>`
+      )
+      .join("");
+  }
+
+  function renderMoodStarsHtml(videoId, rev) {
+    const starsHtml = [1, 2, 3, 4, 5]
+      .map((n) => {
+        const active = rev.rating !== null && n <= rev.rating;
+        return `<button type="button" class="star-btn${active ? " is-active" : ""}" data-action="star" data-id="${escapeHtml(
+          videoId
+        )}" data-rating="${n}" aria-label="${n}/5" aria-pressed="${rev.rating === n ? "true" : "false"}">★</button>`;
+      })
+      .join("");
+
+    const moodsHtml = MOOD_OPTIONS.map((m) => {
+      const label = state.lang === "ar" ? m.ar : m.fr;
+      const selected = rev.mood === m.id;
+      return `<button type="button" class="mood-pill${selected ? " is-selected" : ""}" data-action="mood" data-id="${escapeHtml(
+        videoId
+      )}" data-mood="${escapeHtml(m.id)}" aria-pressed="${selected ? "true" : "false"}">${escapeHtml(
+        m.emoji
+      )} ${escapeHtml(label)}</button>`;
+    }).join("");
+
+    return `
+      <div class="mood-score-box">
+        <div class="studio-group-head">
+          <span class="studio-group-label">${escapeHtml(t("moodLabel"))}</span>
+          <div class="star-row" role="group" aria-label="Note sur 5">${starsHtml}</div>
+        </div>
+        <div class="mood-grid" role="group" aria-label="${escapeHtml(t("moodLabel"))}">${moodsHtml}</div>
+      </div>`;
+  }
+
+  function renderPillarsHtml(videoId, rev) {
+    const votes = rev.aspect_votes || emptyAspectVotes();
+    const cards = ASPECT_PILLARS.map((p) => {
+      const label = state.lang === "ar" ? p.ar : p.fr;
+      const val = votes[p.key];
+      return `
+        <div class="pillar-card">
+          <span class="pillar-label">${escapeHtml(label)}</span>
+          <div class="pillar-btns">
+            <button type="button" class="thumb-btn thumb-btn--up${
+              val === "up" ? " is-active" : ""
+            }" data-action="aspect" data-id="${escapeHtml(videoId)}" data-aspect="${escapeHtml(
+              p.key
+            )}" data-vote="up" aria-label="${escapeHtml(label)} +" aria-pressed="${
+              val === "up" ? "true" : "false"
+            }">👍</button>
+            <button type="button" class="thumb-btn thumb-btn--down${
+              val === "down" ? " is-active" : ""
+            }" data-action="aspect" data-id="${escapeHtml(videoId)}" data-aspect="${escapeHtml(
+              p.key
+            )}" data-vote="down" aria-label="${escapeHtml(label)} -" aria-pressed="${
+              val === "down" ? "true" : "false"
+            }">👎</button>
+          </div>
+        </div>`;
+    }).join("");
+
+    return `
+      <div class="feedback-block">
+        <span class="studio-group-label">${escapeHtml(t("pillarsLabel"))}</span>
+        <div class="pillars-grid">${cards}</div>
+      </div>`;
+  }
+
+  function renderQuickTagsHtml(videoId, rev) {
+    const activeSet = new Set(rev.quick_tags || []);
+    const renderChip = (tag) => {
+      const label = state.lang === "ar" ? tag.ar : tag.fr;
+      const selected = activeSet.has(tag.id);
+      const kindCls = tag.group === "love" ? "fb-chip--love" : "fb-chip--tweak";
+      return `<button type="button" class="fb-chip ${kindCls}${
+        selected ? " is-selected" : ""
+      }" data-action="tag" data-id="${escapeHtml(videoId)}" data-tag="${escapeHtml(
+        tag.id
+      )}" aria-pressed="${selected ? "true" : "false"}">${escapeHtml(tag.emoji)} ${escapeHtml(label)}</button>`;
+    };
+
+    const loves = FEEDBACK_QUICK_TAGS.filter((x) => x.group === "love").map(renderChip).join("");
+    const tweaks = FEEDBACK_QUICK_TAGS.filter((x) => x.group === "tweak").map(renderChip).join("");
+
+    return `
+      <div class="feedback-block">
+        <span class="studio-group-label">${escapeHtml(t("lovesLabel"))}</span>
+        <div class="chip-cloud">${loves}</div>
+      </div>
+      <div class="feedback-block">
+        <span class="studio-group-label">${escapeHtml(t("tweaksLabel"))}</span>
+        <div class="chip-cloud">${tweaks}</div>
+      </div>`;
+  }
+
+  function renderNoteBoxHtml(videoId, rev, opts) {
+    const options = opts || {};
+    const noteVal = rev.note || "";
+    const delivery = formatDeliveryLabel(videoId);
+    const deliveryStateAttr = delivery.cls ? delivery.cls.replace("is-", "") : "idle";
+    const showTs = Boolean(options.showTimestampTool);
+    const showMic = supportsSpeechRecognition();
+    const showStarters = Boolean(options.showStarters);
+    const placeholder = options.placeholder || t("notePlaceholder");
+    const sendLabel = options.sendLabel || t("saveSendBtn");
+    const isListening = state.activeMicVideoId === videoId;
+
+    const toolbarItems = [];
+    if (showTs) {
+      toolbarItems.push(
+        `<button type="button" class="tool-btn tool-btn--ts" data-action="mark-ts" data-id="${escapeHtml(
+          videoId
+        )}">⏱️ <span class="ts-btn-label">${escapeHtml(t("markTsPrefix"))} 0:00</span></button>`
+      );
+    }
+    if (showMic) {
+      toolbarItems.push(
+        `<button type="button" class="tool-btn tool-btn--mic${
+          isListening ? " is-listening" : ""
+        }" data-action="mic" data-id="${escapeHtml(videoId)}" aria-pressed="${
+          isListening ? "true" : "false"
+        }">🎤 <span class="mic-btn-label">${escapeHtml(
+          isListening ? t("micListening") : t("micStart")
+        )}</span></button>`
+      );
+    }
+
+    const startersHtml = showStarters
+      ? `<div class="starter-row" role="group" aria-label="Notes rapides">${NOTE_STARTERS.map((s) => {
+          const text = state.lang === "ar" ? s.ar : s.fr;
+          return `<button type="button" class="starter-pill" data-action="starter" data-id="${escapeHtml(
+            videoId
+          )}" data-starter="${escapeHtml(text)}">${escapeHtml(s.emoji)} ${escapeHtml(text)}</button>`;
+        }).join("")}</div>`
+      : "";
+
+    return `
+      <div class="note-wrap">
+        ${toolbarItems.length > 0 ? `<div class="note-toolbar">${toolbarItems.join("")}</div>` : ""}
+        ${showTs ? `<div class="ts-chip-list" id="ts-${escapeHtml(videoId)}">${renderTimestampChipsHtml(videoId, rev.timestamps)}</div>` : ""}
+        ${startersHtml}
+        <textarea class="note-input" maxlength="${NOTE_MAX_LEN}" data-action="note" data-id="${escapeHtml(
+          videoId
+        )}" placeholder="${escapeHtml(placeholder)}">${escapeHtml(noteVal)}</textarea>
+        <div class="note-meta-row">
+          <span class="saved-hint${delivery.cls ? " " + delivery.cls : ""}" id="saved-${escapeHtml(
+            videoId
+          )}" data-delivery-state="${escapeHtml(deliveryStateAttr)}">${escapeHtml(delivery.text)}</span>
+          <span class="char-counter${noteVal.length >= 1800 ? " is-near-limit" : ""}" id="chars-${escapeHtml(
+            videoId
+          )}" dir="ltr">${noteVal.length}/${NOTE_MAX_LEN}</span>
+        </div>
+        <button type="button" class="btn-save-send" data-action="save-note" data-id="${escapeHtml(
+          videoId
+        )}">${escapeHtml(sendLabel)}</button>
+      </div>`;
+  }
+
+  function renderSingleVideoCard(v, isHeroCard) {
+    const rev = getReview(v.id);
+    const plat = state.platformByVideo[v.id] || "instagram_reels";
+    const captions = v.captions || {};
+    const caption = captions[plat] || "";
+    const hashtags = Array.isArray(v.hashtags) ? v.hashtags.join(" ") : "";
+    const replies = v.hq10_voss_replies || {};
+    const title = state.lang === "ar" ? v.title_ar : v.title_fr;
+    const angle = state.lang === "ar" ? v.angle_label_ar : v.angle_label_fr;
+    const safeVideoUrl = isSafeMediaUrl(v.video_url) ? v.video_url.trim() : null;
+    const safeDownloadUrl = isSafeMediaUrl(v.download_url) ? v.download_url.trim() : null;
+    const safePosterUrl = isSafeMediaUrl(v.portal_ref_image) ? v.portal_ref_image.trim() : "";
+    const isLive = Boolean(safeVideoUrl);
+    const lawCScore =
+      v.law_c_score !== null && v.law_c_score !== undefined && Number.isFinite(Number(v.law_c_score))
+        ? Number(v.law_c_score).toFixed(1)
+        : null;
+
+    const stageHtml = isLive
+      ? `<div class="stage-wrap stage-wrap--video"><video class="stage-video" controls playsinline preload="metadata" poster="${escapeHtml(
+          safePosterUrl
+        )}" src="${escapeHtml(safeVideoUrl)}"></video></div>`
+      : `<div class="stage-wrap stage-wrap--portrait"><img class="stage-portrait" src="${escapeHtml(
+          safePosterUrl
+        )}" alt="${escapeHtml(v.persona_name)}" loading="lazy"></div>`;
+
+    const cardStateClass =
+      (isHeroCard ? " video-card--hero" : " video-card--upcoming") +
+      (isLive ? " is-playable" : "") +
+      (rev.status === "approved"
+        ? " is-approved"
+        : rev.status === "revision_requested"
+        ? " is-revision"
+        : "");
+
+    return `
+      <article class="video-card${cardStateClass}" data-video-id="${escapeHtml(v.id)}">
+        ${stageHtml}
+
+        <div class="card-meta">
+          <div class="meta-badges">
+            <span class="persona-tag"><span class="persona-dot persona-dot--${escapeHtml(
+              v.persona_id || ""
+            )}" aria-hidden="true"></span>${escapeHtml(v.persona_name)}</span>
+            <span class="status-badge${isLive ? " status-badge--live" : ""}">${escapeHtml(
+              isLive ? t("renderedReady") : t("awaitingRender")
+            )}</span>
+            ${
+              lawCScore
+                ? `<span class="score-pill" dir="ltr">Law C · ${escapeHtml(lawCScore)}</span>`
+                : ""
+            }
+            <span class="duration-badge" dir="ltr">00:${String(v.target_duration_s || 0).padStart(2, "0")}</span>
+          </div>
+          <h2 class="card-title"><bdi dir="auto">${escapeHtml(title)}</bdi></h2>
+          <div class="card-submeta">
+            <span class="angle-tag"><bdi dir="auto">${escapeHtml(angle)}</bdi></span>
+            <span class="offer-line"><bdi dir="auto">${escapeHtml(v.offer_focus || "")}</bdi></span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="review-zone">
+            <div class="verdict-row">
+              <button type="button" class="verdict-btn verdict-btn--approve${
+                rev.status === "approved" ? " is-selected" : ""
+              }" data-action="verdict" data-id="${escapeHtml(v.id)}" data-verdict="approved" aria-pressed="${
+                rev.status === "approved" ? "true" : "false"
+              }">${escapeHtml(t("approveBtn"))}</button>
+              <button type="button" class="verdict-btn verdict-btn--revise${
+                rev.status === "revision_requested" ? " is-selected" : ""
+              }" data-action="verdict" data-id="${escapeHtml(
+                v.id
+              )}" data-verdict="revision_requested" aria-pressed="${
+                rev.status === "revision_requested" ? "true" : "false"
+              }">${escapeHtml(t("reviseBtn"))}</button>
+            </div>
+
+            ${renderMoodStarsHtml(v.id, rev)}
+            ${isLive ? renderPillarsHtml(v.id, rev) : ""}
+            ${renderQuickTagsHtml(v.id, rev)}
+            ${renderNoteBoxHtml(v.id, rev, {
+              showTimestampTool: isLive,
+              showStarters: true,
+              placeholder: t("notePlaceholder"),
+              sendLabel: t("saveSendBtn"),
+            })}
+          </div>
+
+          <div class="card-drawers">
+            <details class="card-drawer">
+              <summary>${escapeHtml(t("captionsDrawer"))}</summary>
+              <div class="drawer-content">
+                <div class="caption-box">
+                  <div class="tabs-row">
+                    <div class="platform-tabs" role="tablist">
+                      <button type="button" class="tab-btn${
+                        plat === "instagram_reels" ? " is-active" : ""
+                      }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="instagram_reels">Instagram</button>
+                      <button type="button" class="tab-btn${
+                        plat === "tiktok" ? " is-active" : ""
+                      }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="tiktok">TikTok</button>
+                      <button type="button" class="tab-btn${
+                        plat === "facebook_reels" ? " is-active" : ""
+                      }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="facebook_reels">Facebook</button>
+                    </div>
+                    <button type="button" class="btn-mini" data-action="copy-caption" data-id="${escapeHtml(
+                      v.id
+                    )}">${escapeHtml(t("copyCaption"))}</button>
+                  </div>
+                  <p class="caption-text"><bdi dir="auto">${escapeHtml(caption)}</bdi></p>
+                  <p class="hashtags" dir="ltr">${escapeHtml(hashtags)}</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="card-drawer hq10-drawer">
+              <summary>${escapeHtml(t("repliesTitle"))}</summary>
+              <div class="reply-list">
+                ${renderReplyRow(v.id, "comment_price_reply", t("replyPrice"), replies.comment_price_reply)}
+                ${renderReplyRow(v.id, "comment_link_reply", t("replyLink"), replies.comment_link_reply)}
+                ${renderReplyRow(v.id, "comment_skeptic_reply", t("replySkeptic"), replies.comment_skeptic_reply)}
+                ${renderReplyRow(v.id, "whatsapp_opener", t("replyWa"), replies.whatsapp_opener)}
+              </div>
+            </details>
+
+            <details class="card-drawer">
+              <summary>${escapeHtml(t("scriptDrawer"))}</summary>
+              <div class="drawer-content">
+                <div class="qa-meta-row" dir="ltr">
+                  <span>${escapeHtml(v.id)}</span>
+                  ${v.language ? `<span>· ${escapeHtml(v.language)}</span>` : ""}
+                  ${v.law_c_verdict ? `<span>· ${escapeHtml(v.law_c_verdict)}</span>` : ""}
+                  ${lawCScore ? `<span>· ${escapeHtml(lawCScore)}/100</span>` : ""}
+                </div>
+                <div class="qa-clip-list">${renderCompactClips(v)}</div>
+                <div class="qa-actions-row">
+                  <button type="button" class="btn-mini" data-action="storyboard" data-id="${escapeHtml(
+                    v.id
+                  )}">${escapeHtml(t("openStoryboard"))}</button>
+                  ${
+                    isLive && safeDownloadUrl
+                      ? `<a class="btn-mini" href="${escapeHtml(safeDownloadUrl)}" download>${escapeHtml(
+                          t("downloadMp4")
+                        )}</a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderGlobalFeedbackCard() {
+    const host = document.getElementById("globalFeedbackSection");
+    if (!host) return;
+    if (!isClaireOnlyMode()) {
+      host.innerHTML = "";
+      return;
+    }
+
+    const rev = getReview(GLOBAL_FEEDBACK_VIDEO_ID);
+    const activeSet = new Set(rev.quick_tags || []);
+    const dirChips = GLOBAL_DIRECTION_TAGS.map((tag) => {
+      const label = state.lang === "ar" ? tag.ar : tag.fr;
+      const selected = activeSet.has(tag.id);
+      return `<button type="button" class="fb-chip fb-chip--dir${
+        selected ? " is-selected" : ""
+      }" data-action="tag" data-id="${escapeHtml(GLOBAL_FEEDBACK_VIDEO_ID)}" data-tag="${escapeHtml(
+        tag.id
+      )}" aria-pressed="${selected ? "true" : "false"}">${escapeHtml(tag.emoji)} ${escapeHtml(label)}</button>`;
+    }).join("");
+
+    host.innerHTML = `
+      <article class="global-card video-card" data-video-id="${escapeHtml(GLOBAL_FEEDBACK_VIDEO_ID)}">
+        <div class="global-card-head">
+          <h2 id="globalFeedbackTitle" class="global-card-title">${escapeHtml(t("globalTitle"))}</h2>
+          <p class="global-card-sub">${escapeHtml(t("globalSub"))}</p>
+        </div>
+        ${renderMoodStarsHtml(GLOBAL_FEEDBACK_VIDEO_ID, rev)}
+        <div class="feedback-block">
+          <span class="studio-group-label">${escapeHtml(t("globalDirLabel"))}</span>
+          <div class="chip-cloud">${dirChips}</div>
+        </div>
+        ${renderNoteBoxHtml(GLOBAL_FEEDBACK_VIDEO_ID, rev, {
+          showTimestampTool: false,
+          showStarters: false,
+          placeholder: t("globalPlaceholder"),
+          sendLabel: t("globalSendBtn"),
+        })}
+      </article>`;
+  }
+
   function renderVideos() {
     const grid = document.getElementById("videoGrid");
     if (!grid || !state.data) return;
 
-    const ordered = sortVideosPlayableFirst(state.data.videos || []);
+    const ordered = sortVideosPlayableFirst(getVisibleVideos());
     const filtered = ordered.filter((v) => {
-      if (state.readyOnly && !isSafeMediaUrl(v.video_url)) return false;
+      const live = isSafeMediaUrl(v.video_url);
+      if (state.readyOnly && !live) return false;
+      if (state.upcomingOnly && live) return false;
       if (state.personaFilter !== "all" && v.persona_id !== state.personaFilter) return false;
       if (state.statusFilter !== "all" && getReview(v.id).status !== state.statusFilter) return false;
       return true;
     });
+
+    if (grid.classList && typeof grid.classList.toggle === "function") {
+      grid.classList.toggle("has-two-col-upcoming", false);
+    }
 
     if (filtered.length === 0) {
       grid.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyFilter"))}</div>`;
       return;
     }
 
+    const liveVideos = filtered.filter((v) => isSafeMediaUrl(v.video_url));
+    const upcomingVideos = filtered.filter((v) => !isSafeMediaUrl(v.video_url));
+    const claireOnly = isClaireOnlyMode();
+
+    if (claireOnly && liveVideos.length > 0 && upcomingVideos.length > 0) {
+      if (grid.classList && typeof grid.classList.toggle === "function") {
+        grid.classList.toggle("has-two-col-upcoming", true);
+      }
+      const dividerHtml = `
+        <div class="section-divider">
+          <h2 class="section-divider-title">${escapeHtml(t("upcomingClaireTitle"))} (${upcomingVideos.length})</h2>
+          <p class="section-divider-sub">${escapeHtml(t("upcomingClaireSub"))}</p>
+        </div>`;
+      grid.innerHTML =
+        liveVideos.map((v) => renderSingleVideoCard(v, true)).join("") +
+        dividerHtml +
+        upcomingVideos.map((v) => renderSingleVideoCard(v, false)).join("");
+      return;
+    }
+
     grid.innerHTML = filtered
-      .map((v) => {
-        const rev = getReview(v.id);
-        const plat = state.platformByVideo[v.id] || "instagram_reels";
-        const captions = v.captions || {};
-        const caption = captions[plat] || "";
-        const hashtags = Array.isArray(v.hashtags) ? v.hashtags.join(" ") : "";
-        const replies = v.hq10_voss_replies || {};
-        const title = state.lang === "ar" ? v.title_ar : v.title_fr;
-        const angle = state.lang === "ar" ? v.angle_label_ar : v.angle_label_fr;
-        const safeVideoUrl = isSafeMediaUrl(v.video_url) ? v.video_url.trim() : null;
-        const safeDownloadUrl = isSafeMediaUrl(v.download_url) ? v.download_url.trim() : null;
-        const safePosterUrl = isSafeMediaUrl(v.portal_ref_image) ? v.portal_ref_image.trim() : "";
-        const isLive = Boolean(safeVideoUrl);
-        const delivery = formatDeliveryLabel(v.id);
-        const noteVal = rev.note || "";
-        const lawCScore =
-          v.law_c_score !== null && v.law_c_score !== undefined && Number.isFinite(Number(v.law_c_score))
-            ? Number(v.law_c_score).toFixed(1)
-            : null;
-
-        const stageHtml = isLive
-          ? `<div class="stage-wrap stage-wrap--video">
-              <video class="stage-video" controls playsinline preload="metadata" poster="${escapeHtml(
-                safePosterUrl
-              )}" src="${escapeHtml(safeVideoUrl)}"></video>
-            </div>`
-          : `<div class="stage-wrap stage-wrap--portrait">
-              <img class="stage-portrait" src="${escapeHtml(safePosterUrl)}" alt="${escapeHtml(
-                v.persona_name
-              )}" loading="lazy">
-            </div>`;
-
-        const cardStateClass =
-          (isLive ? " is-playable" : "") +
-          (rev.status === "approved"
-            ? " is-approved"
-            : rev.status === "revision_requested"
-            ? " is-revision"
-            : "");
-
-        const deliveryStateAttr = delivery.cls ? delivery.cls.replace("is-", "") : "idle";
-
-        return `
-        <article class="video-card${cardStateClass}" data-video-id="${escapeHtml(v.id)}">
-          ${stageHtml}
-
-          <div class="card-meta">
-            <div class="meta-badges">
-              <span class="persona-tag"><span class="persona-dot persona-dot--${escapeHtml(
-                v.persona_id || ""
-              )}" aria-hidden="true"></span>${escapeHtml(v.persona_name)}</span>
-              <span class="status-badge${isLive ? " status-badge--live" : ""}">${escapeHtml(
-                isLive ? t("renderedReady") : t("awaitingRender")
-              )}</span>
-              ${
-                lawCScore
-                  ? `<span class="score-pill" dir="ltr">Law C · ${escapeHtml(lawCScore)}</span>`
-                  : ""
-              }
-              <span class="duration-badge" dir="ltr">00:${String(v.target_duration_s || 0).padStart(2, "0")}</span>
-            </div>
-            <h2 class="card-title"><bdi dir="auto">${escapeHtml(title)}</bdi></h2>
-            <div class="card-submeta">
-              <span class="angle-tag"><bdi dir="auto">${escapeHtml(angle)}</bdi></span>
-              <span class="offer-line"><bdi dir="auto">${escapeHtml(v.offer_focus || "")}</bdi></span>
-            </div>
-          </div>
-
-          <div class="card-body">
-            <div class="review-zone">
-              <div class="verdict-row">
-                <button type="button" class="verdict-btn verdict-btn--approve${
-                  rev.status === "approved" ? " is-selected" : ""
-                }" data-action="verdict" data-id="${escapeHtml(v.id)}" data-verdict="approved" aria-pressed="${
-                  rev.status === "approved" ? "true" : "false"
-                }">${escapeHtml(t("approveBtn"))}</button>
-                <button type="button" class="verdict-btn verdict-btn--revise${
-                  rev.status === "revision_requested" ? " is-selected" : ""
-                }" data-action="verdict" data-id="${escapeHtml(
-                  v.id
-                )}" data-verdict="revision_requested" aria-pressed="${
-                  rev.status === "revision_requested" ? "true" : "false"
-                }">${escapeHtml(t("reviseBtn"))}</button>
-              </div>
-
-              <div class="note-wrap">
-                <textarea class="note-input" maxlength="${NOTE_MAX_LEN}" data-action="note" data-id="${escapeHtml(
-                  v.id
-                )}" placeholder="${escapeHtml(t("notePlaceholder"))}">${escapeHtml(noteVal)}</textarea>
-                <div class="note-meta-row">
-                  <span class="saved-hint${delivery.cls ? " " + delivery.cls : ""}" id="saved-${escapeHtml(
-                    v.id
-                  )}" data-delivery-state="${escapeHtml(deliveryStateAttr)}">${escapeHtml(delivery.text)}</span>
-                  <span class="char-counter${noteVal.length >= 1800 ? " is-near-limit" : ""}" id="chars-${escapeHtml(
-                    v.id
-                  )}" dir="ltr">${noteVal.length}/${NOTE_MAX_LEN}</span>
-                </div>
-                <button type="button" class="btn-save-send" data-action="save-note" data-id="${escapeHtml(
-                  v.id
-                )}">${escapeHtml(t("saveSendBtn"))}</button>
-              </div>
-            </div>
-
-            <div class="card-drawers">
-              <details class="card-drawer">
-                <summary>${escapeHtml(t("captionsDrawer"))}</summary>
-                <div class="drawer-content">
-                  <div class="caption-box">
-                    <div class="tabs-row">
-                      <div class="platform-tabs" role="tablist">
-                        <button type="button" class="tab-btn${
-                          plat === "instagram_reels" ? " is-active" : ""
-                        }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="instagram_reels">Instagram</button>
-                        <button type="button" class="tab-btn${
-                          plat === "tiktok" ? " is-active" : ""
-                        }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="tiktok">TikTok</button>
-                        <button type="button" class="tab-btn${
-                          plat === "facebook_reels" ? " is-active" : ""
-                        }" data-action="tab" data-id="${escapeHtml(v.id)}" data-platform="facebook_reels">Facebook</button>
-                      </div>
-                      <button type="button" class="btn-mini" data-action="copy-caption" data-id="${escapeHtml(
-                        v.id
-                      )}">${escapeHtml(t("copyCaption"))}</button>
-                    </div>
-                    <p class="caption-text"><bdi dir="auto">${escapeHtml(caption)}</bdi></p>
-                    <p class="hashtags" dir="ltr">${escapeHtml(hashtags)}</p>
-                  </div>
-                </div>
-              </details>
-
-              <details class="card-drawer hq10-drawer">
-                <summary>${escapeHtml(t("repliesTitle"))}</summary>
-                <div class="reply-list">
-                  ${renderReplyRow(v.id, "comment_price_reply", t("replyPrice"), replies.comment_price_reply)}
-                  ${renderReplyRow(v.id, "comment_link_reply", t("replyLink"), replies.comment_link_reply)}
-                  ${renderReplyRow(v.id, "comment_skeptic_reply", t("replySkeptic"), replies.comment_skeptic_reply)}
-                  ${renderReplyRow(v.id, "whatsapp_opener", t("replyWa"), replies.whatsapp_opener)}
-                </div>
-              </details>
-
-              <details class="card-drawer">
-                <summary>${escapeHtml(t("scriptDrawer"))}</summary>
-                <div class="drawer-content">
-                  <div class="qa-meta-row" dir="ltr">
-                    <span>${escapeHtml(v.id)}</span>
-                    ${v.language ? `<span>· ${escapeHtml(v.language)}</span>` : ""}
-                    ${v.law_c_verdict ? `<span>· ${escapeHtml(v.law_c_verdict)}</span>` : ""}
-                    ${lawCScore ? `<span>· ${escapeHtml(lawCScore)}/100</span>` : ""}
-                  </div>
-                  <div class="qa-clip-list">${renderCompactClips(v)}</div>
-                  <div class="qa-actions-row">
-                    <button type="button" class="btn-mini" data-action="storyboard" data-id="${escapeHtml(
-                      v.id
-                    )}">${escapeHtml(t("openStoryboard"))}</button>
-                    ${
-                      isLive && safeDownloadUrl
-                        ? `<a class="btn-mini" href="${escapeHtml(safeDownloadUrl)}" download>${escapeHtml(
-                            t("downloadMp4")
-                          )}</a>`
-                        : ""
-                    }
-                  </div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </article>`;
-      })
+      .map((v, idx) => renderSingleVideoCard(v, isSafeMediaUrl(v.video_url) || (claireOnly && idx === 0 && filtered.length === 1)))
       .join("");
   }
 
   function openStoryboard(videoId, triggerEl) {
     if (!state.data) return;
-    const video = (state.data.videos || []).find((v) => v.id === videoId);
+    const video = getVisibleVideos().find((v) => v.id === videoId);
     if (!video || !video.clips) return;
     state.lastTriggerEl = triggerEl || null;
 
@@ -1114,28 +1757,51 @@
   }
 
   function buildExportPayload() {
-    const items = (state.data.videos || []).map((v) => {
+    const visible = getVisibleVideos();
+    const items = visible.map((v) => {
       const r = getReview(v.id);
       return {
         video_id: v.id,
         status: r.status,
         note: clampNote(r.note),
+        rating: r.rating,
+        mood: r.mood,
+        quick_tags: r.quick_tags,
+        aspect_votes: r.aspect_votes,
+        timestamps: r.timestamps,
         updated_at: r.updated_at,
       };
     });
-    const approved = items.filter((i) => i.status === "approved").length;
-    const revision = items.filter((i) => i.status === "revision_requested").length;
-    const pending = items.filter((i) => i.status === "pending").length;
-    const notesCount = items.filter((i) => i.note.length > 0).length;
+
+    const globalRev = getReview(GLOBAL_FEEDBACK_VIDEO_ID);
+    if (isClaireOnlyMode() && hasAnyFeedback(globalRev)) {
+      items.push({
+        video_id: GLOBAL_FEEDBACK_VIDEO_ID,
+        status: globalRev.status,
+        note: clampNote(globalRev.note),
+        rating: globalRev.rating,
+        mood: globalRev.mood,
+        quick_tags: globalRev.quick_tags,
+        aspect_votes: globalRev.aspect_votes,
+        timestamps: globalRev.timestamps,
+        updated_at: globalRev.updated_at,
+      });
+    }
+
+    const videoItems = items.filter((i) => i.video_id !== GLOBAL_FEEDBACK_VIDEO_ID);
+    const approved = videoItems.filter((i) => i.status === "approved").length;
+    const revision = videoItems.filter((i) => i.status === "revision_requested").length;
+    const pending = videoItems.filter((i) => i.status === "pending").length;
+    const notesCount = videoItems.filter((i) => i.note.length > 0).length;
 
     return {
-      schema_version: "1.0.0",
+      schema_version: "1.1.0",
       studio: "station-tcf-canada",
       batch_id: state.data.batch_id,
       exported_at: new Date().toISOString(),
       reviewer: state.config.reviewer_label || "tcf-canada.net owner",
       summary: {
-        total: items.length,
+        total: videoItems.length,
         approved,
         revision_requested: revision,
         pending,
@@ -1148,14 +1814,26 @@
   function buildWhatsappSummaryText() {
     const payload = buildExportPayload();
     const lines = [
-      `Retour Revue TCF Canada — ${state.data.batch_id}`,
-      `Approuvées: ${payload.summary.approved}/${payload.summary.total} | Révisions: ${payload.summary.revision_requested} | Notes: ${payload.summary.notes_count}`,
+      isClaireOnlyMode()
+        ? `Retour Revue Claire — ${state.data.batch_id}`
+        : `Retour Revue TCF Canada — ${state.data.batch_id}`,
+      `Validées: ${payload.summary.approved}/${payload.summary.total} | À ajuster: ${payload.summary.revision_requested} | Notes: ${payload.summary.notes_count}`,
       "",
     ];
     payload.items.forEach((item) => {
-      if (item.status === "pending" && !item.note) return;
-      const mark = item.status === "approved" ? "OK" : item.status === "revision_requested" ? "REVISION" : "NOTE";
-      lines.push(`- ${item.video_id} [${mark}]${item.note ? `: ${item.note}` : ""}`);
+      if (
+        item.status === "pending" &&
+        !item.note &&
+        !item.rating &&
+        !item.mood &&
+        (!item.quick_tags || item.quick_tags.length === 0)
+      ) {
+        return;
+      }
+      const mark = item.status === "approved" ? "OK" : item.status === "revision_requested" ? "AJUSTER" : "AVIS";
+      const stars = item.rating ? ` ${item.rating}/5★` : "";
+      const tags = item.quick_tags && item.quick_tags.length > 0 ? ` [${item.quick_tags.join(", ")}]` : "";
+      lines.push(`- ${item.video_id} [${mark}]${stars}${tags}${item.note ? `: ${item.note}` : ""}`);
     });
     return lines.join("\n");
   }
@@ -1189,6 +1867,327 @@
     showToast(t("exportedOk"));
   }
 
+  function updateMoodAndStarsUi(card, rev) {
+    if (!card || typeof card.querySelectorAll !== "function") return;
+    card.querySelectorAll('.star-btn[data-action="star"]').forEach((btn) => {
+      const val = Number(btn.getAttribute("data-rating"));
+      const filled = rev.rating !== null && val <= rev.rating;
+      btn.classList.toggle("is-active", filled);
+      btn.setAttribute("aria-pressed", rev.rating === val ? "true" : "false");
+    });
+    card.querySelectorAll('.mood-pill[data-action="mood"]').forEach((btn) => {
+      const selected = btn.getAttribute("data-mood") === rev.mood;
+      btn.classList.toggle("is-selected", selected);
+      btn.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+
+  function updateCharCounter(card, videoId, val) {
+    const counter = (card && card.querySelector(".char-counter")) || document.getElementById(`chars-${videoId}`);
+    if (!counter) return;
+    const len = Math.min(NOTE_MAX_LEN, String(val || "").length);
+    counter.textContent = `${len}/${NOTE_MAX_LEN}`;
+    if (counter.classList && typeof counter.classList.toggle === "function") {
+      counter.classList.toggle("is-near-limit", len >= 1800);
+    }
+  }
+
+  function syncNoteTextareaValue(card, videoId, nextText) {
+    const ta = card ? card.querySelector(".note-input") : null;
+    if (ta) {
+      ta.value = nextText;
+      updateCharCounter(card, videoId, nextText);
+      if (typeof ta.focus === "function") {
+        ta.focus();
+      }
+    }
+  }
+
+  function toggleVoiceDictation(videoId, card, btn) {
+    if (!supportsSpeechRecognition()) {
+      showToast(t("micError"));
+      return;
+    }
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // Stop if already listening on this card
+    if (state.activeRecognition && state.activeMicVideoId === videoId) {
+      try {
+        state.activeRecognition.stop();
+      } catch (_err) {
+        // Ignore stop errors
+      }
+      return;
+    }
+
+    // Stop any other active mic
+    if (state.activeRecognition) {
+      try {
+        state.activeRecognition.stop();
+      } catch (_err) {
+        // Ignore
+      }
+    }
+
+    const setMicUi = (listening) => {
+      if (!btn) return;
+      btn.classList.toggle("is-listening", listening);
+      btn.setAttribute("aria-pressed", listening ? "true" : "false");
+      const lbl = btn.querySelector(".mic-btn-label");
+      if (lbl) lbl.textContent = listening ? t("micListening") : t("micStart");
+    };
+
+    try {
+      const rec = new SpeechRec();
+      rec.lang = state.lang === "ar" ? "ar-MA" : "fr-FR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      state.activeRecognition = rec;
+      state.activeMicVideoId = videoId;
+      setMicUi(true);
+
+      rec.onresult = (event) => {
+        const transcript =
+          event &&
+          event.results &&
+          event.results[0] &&
+          event.results[0][0] &&
+          event.results[0][0].transcript
+            ? String(event.results[0][0].transcript).trim()
+            : "";
+        if (!transcript) return;
+        const ta = card ? card.querySelector(".note-input") : null;
+        const current = ta ? String(ta.value || "") : getReview(videoId).note;
+        const sep = current.trim().length > 0 ? " " : "";
+        const nextNote = `${current.trimEnd()}${sep}${transcript}`.slice(0, NOTE_MAX_LEN);
+        setReview(videoId, { note: nextNote });
+        syncNoteTextareaValue(card, videoId, nextNote);
+        updateCardDeliveryUi(videoId, card);
+        sendFeedbackEvent(videoId, { cardEl: card, toast: true });
+      };
+
+      rec.onerror = () => {
+        showToast(t("micError"));
+      };
+
+      rec.onend = () => {
+        if (state.activeRecognition === rec) {
+          state.activeRecognition = null;
+          state.activeMicVideoId = null;
+        }
+        setMicUi(false);
+      };
+
+      rec.start();
+    } catch (_err) {
+      state.activeRecognition = null;
+      state.activeMicVideoId = null;
+      setMicUi(false);
+      showToast(t("micError"));
+    }
+  }
+
+  function handleCardAction(e) {
+    const target = e.target.closest("[data-action]");
+    if (!target || !state.data) return;
+    const action = target.getAttribute("data-action");
+    const id = target.getAttribute("data-id");
+    if (!id) return;
+
+    const isGlobal = id === GLOBAL_FEEDBACK_VIDEO_ID;
+    const video = isGlobal ? null : getVisibleVideos().find((v) => v.id === id);
+    if (!isGlobal && !video) return;
+
+    const card = target.closest(".video-card");
+
+    if (action === "storyboard" && video) {
+      openStoryboard(id, target);
+    } else if (action === "tab" && video) {
+      const plat = target.getAttribute("data-platform") || "instagram_reels";
+      state.platformByVideo[id] = plat;
+      if (card) {
+        card.querySelectorAll('.tab-btn[data-action="tab"]').forEach((btn) => {
+          const active = btn.getAttribute("data-platform") === plat;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        const captionEl = card.querySelector(".caption-text bdi") || card.querySelector(".caption-text");
+        if (captionEl) {
+          captionEl.textContent = (video.captions && video.captions[plat]) || "";
+        }
+      }
+    } else if (action === "copy-caption" && video) {
+      const plat = state.platformByVideo[id] || "instagram_reels";
+      const full = `${(video.captions && video.captions[plat]) || ""}\n\n${(video.hashtags || []).join(" ")}`;
+      copyText(full);
+    } else if (action === "copy-reply" && video) {
+      const rk = target.getAttribute("data-reply");
+      copyText((video.hq10_voss_replies && video.hq10_voss_replies[rk]) || "");
+    } else if (action === "verdict") {
+      const chosen = target.getAttribute("data-verdict");
+      const current = getReview(id).status;
+      const nextStatus = current === chosen ? "pending" : chosen;
+      const ta = card ? card.querySelector(".note-input") : null;
+      const patch = { status: nextStatus };
+      if (ta && typeof ta.value === "string") {
+        patch.note = ta.value;
+      }
+      clearNoteTimer(id);
+      clearChipTimer(id);
+      setReview(id, patch);
+      if (card) {
+        card.classList.toggle("is-approved", nextStatus === "approved");
+        card.classList.toggle("is-revision", nextStatus === "revision_requested");
+        card.querySelectorAll('.verdict-btn[data-action="verdict"]').forEach((btn) => {
+          const isSelected = btn.getAttribute("data-verdict") === nextStatus;
+          btn.classList.toggle("is-selected", isSelected);
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+      }
+      updateCardDeliveryUi(id, card);
+      sendFeedbackEvent(id, { cardEl: card, toast: true });
+    } else if (action === "mood") {
+      const moodId = target.getAttribute("data-mood");
+      const moodObj = MOOD_BY_ID[moodId];
+      if (!moodObj) return;
+      const prev = getReview(id);
+      const nextMood = prev.mood === moodId ? null : moodId;
+      const nextRating = nextMood ? moodObj.rating : null;
+      const nextRev = setReview(id, { mood: nextMood, rating: nextRating });
+      updateMoodAndStarsUi(card, nextRev);
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "star") {
+      const val = sanitizeRating(target.getAttribute("data-rating"));
+      if (val === null) return;
+      const prev = getReview(id);
+      const nextRating = prev.rating === val ? null : val;
+      const nextMood = nextRating ? moodForRating(nextRating) : null;
+      const nextRev = setReview(id, { rating: nextRating, mood: nextMood });
+      updateMoodAndStarsUi(card, nextRev);
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "aspect") {
+      const aspectKey = target.getAttribute("data-aspect");
+      const vote = target.getAttribute("data-vote");
+      if (!ASPECT_KEYS.includes(aspectKey) || (vote !== "up" && vote !== "down")) return;
+      const prev = getReview(id);
+      const nextVotes = { ...prev.aspect_votes };
+      nextVotes[aspectKey] = nextVotes[aspectKey] === vote ? null : vote;
+      setReview(id, { aspect_votes: nextVotes });
+      if (card) {
+        card.querySelectorAll(`.thumb-btn[data-aspect="${aspectKey}"]`).forEach((btn) => {
+          const active = btn.getAttribute("data-vote") === nextVotes[aspectKey];
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "tag") {
+      const tagId = target.getAttribute("data-tag");
+      if (!tagId || !SAFE_TAG_RE.test(tagId)) return;
+      const prev = getReview(id);
+      const set = new Set(prev.quick_tags || []);
+      const isSelected = !set.has(tagId);
+      if (isSelected) set.add(tagId);
+      else set.delete(tagId);
+      setReview(id, { quick_tags: Array.from(set) });
+      target.classList.toggle("is-selected", isSelected);
+      target.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "mark-ts" && video) {
+      const videoEl = card ? card.querySelector("video.stage-video") : null;
+      const sec = videoEl && Number.isFinite(Number(videoEl.currentTime)) ? Math.floor(Number(videoEl.currentTime)) : 0;
+      if (videoEl && typeof videoEl.pause === "function") {
+        try {
+          videoEl.pause();
+        } catch (_err) {
+          // Ignore pause errors
+        }
+      }
+      const label = formatTimestampLabel(sec);
+      const prev = getReview(id);
+      const nextTimestamps = sanitizeTimestamps(prev.timestamps.concat([{ sec, label }]));
+      const ta = card ? card.querySelector(".note-input") : null;
+      const currentNote = ta ? String(ta.value || "") : prev.note;
+      const token = `[${label}]`;
+      const nextNote = currentNote.includes(token)
+        ? currentNote
+        : `${currentNote.trimEnd()}${currentNote.trim().length > 0 ? " " : ""}${token} `.slice(0, NOTE_MAX_LEN);
+      setReview(id, { timestamps: nextTimestamps, note: nextNote });
+      const strip = (card && card.querySelector(".ts-chip-list")) || document.getElementById(`ts-${id}`);
+      if (strip) {
+        strip.innerHTML = renderTimestampChipsHtml(id, nextTimestamps);
+      }
+      syncNoteTextareaValue(card, id, nextNote);
+      updateCardDeliveryUi(id, card);
+      showToast(`${t("tsAddedToast")} · ${label}`);
+      scheduleBatchedSend(id, card);
+    } else if (action === "remove-ts" && video) {
+      const sec = Number(target.getAttribute("data-sec"));
+      const prev = getReview(id);
+      const nextTimestamps = prev.timestamps.filter((item) => item.sec !== sec);
+      setReview(id, { timestamps: nextTimestamps });
+      const strip = (card && card.querySelector(".ts-chip-list")) || document.getElementById(`ts-${id}`);
+      if (strip) {
+        strip.innerHTML = renderTimestampChipsHtml(id, nextTimestamps);
+      }
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "starter") {
+      const starterText = target.getAttribute("data-starter") || "";
+      if (!starterText) return;
+      const ta = card ? card.querySelector(".note-input") : null;
+      const current = ta ? String(ta.value || "") : getReview(id).note;
+      const nextNote = current.includes(starterText)
+        ? current
+        : `${current.trimEnd()}${current.trim().length > 0 ? " — " : ""}${starterText}`.slice(0, NOTE_MAX_LEN);
+      setReview(id, { note: nextNote });
+      syncNoteTextareaValue(card, id, nextNote);
+      updateCardDeliveryUi(id, card);
+      scheduleBatchedSend(id, card);
+    } else if (action === "mic") {
+      toggleVoiceDictation(id, card, target);
+    } else if (action === "save-note") {
+      const ta = card ? card.querySelector(".note-input") : null;
+      if (ta) {
+        clearNoteTimer(id);
+        clearChipTimer(id);
+        setReview(id, { note: ta.value });
+        updateCharCounter(card, id, ta.value);
+        updateCardDeliveryUi(id, card);
+        sendFeedbackEvent(id, { cardEl: card, toast: true });
+      }
+    }
+  }
+
+  function handleNoteInput(e) {
+    const ta = e.target.closest(".note-input");
+    if (!ta) return;
+    const id = ta.getAttribute("data-id");
+    if (!id) return;
+    const card = ta.closest(".video-card");
+    setReview(id, { note: ta.value });
+    updateCharCounter(card, id, ta.value);
+    updateCardDeliveryUi(id, card);
+    clearNoteTimer(id);
+    noteDebounceTimers[id] = window.setTimeout(() => {
+      flushNoteIfDirty(id, card);
+    }, AUTO_SEND_DEBOUNCE_MS);
+  }
+
+  function handleNoteFocusOut(e) {
+    const ta = e.target.closest(".note-input");
+    if (!ta) return;
+    const id = ta.getAttribute("data-id");
+    if (!id) return;
+    const card = ta.closest(".video-card");
+    setReview(id, { note: ta.value });
+    flushNoteIfDirty(id, card);
+  }
+
   function bindEvents() {
     const heroToggle = document.getElementById("heroToggleBtn");
     if (heroToggle) {
@@ -1203,28 +2202,52 @@
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (state.activeRecognition) {
+          try {
+            state.activeRecognition.stop();
+          } catch (_err) {
+            // Ignore stop error during language switch
+          }
+          state.activeRecognition = null;
+          state.activeMicVideoId = null;
+        }
         state.lang = btn.getAttribute("data-lang") || "fr";
         applyStaticI18n();
         updateRenderNotice();
         renderFacts();
         renderFilters();
         renderVideos();
+        renderGlobalFeedbackCard();
       });
     });
 
     document.getElementById("personaFilters").addEventListener("click", (e) => {
       const quickBtn = e.target.closest("[data-quick]");
-      if (quickBtn && quickBtn.getAttribute("data-quick") === "ready") {
-        state.readyOnly = true;
-        state.personaFilter = "all";
-        state.statusFilter = "all";
-        renderFilters();
-        renderVideos();
-        return;
+      if (quickBtn) {
+        const mode = quickBtn.getAttribute("data-quick");
+        if (mode === "ready") {
+          state.readyOnly = true;
+          state.upcomingOnly = false;
+          state.personaFilter = "all";
+          state.statusFilter = "all";
+          renderFilters();
+          renderVideos();
+          return;
+        }
+        if (mode === "upcoming") {
+          state.readyOnly = false;
+          state.upcomingOnly = true;
+          state.personaFilter = "all";
+          state.statusFilter = "all";
+          renderFilters();
+          renderVideos();
+          return;
+        }
       }
       const btn = e.target.closest("[data-persona]");
       if (!btn) return;
       state.readyOnly = false;
+      state.upcomingOnly = false;
       state.personaFilter = btn.getAttribute("data-persona") || "all";
       if (state.personaFilter === "all") {
         state.statusFilter = "all";
@@ -1237,6 +2260,7 @@
       const btn = e.target.closest("[data-status]");
       if (!btn) return;
       state.readyOnly = false;
+      state.upcomingOnly = false;
       state.statusFilter = btn.getAttribute("data-status") || "all";
       renderFilters();
       renderVideos();
@@ -1244,107 +2268,34 @@
 
     const grid = document.getElementById("videoGrid");
     grid.addEventListener("click", (e) => {
-      const target = e.target.closest("[data-action]");
-      if (!target || !state.data) return;
-      const action = target.getAttribute("data-action");
-      const id = target.getAttribute("data-id");
-      const video = (state.data.videos || []).find((v) => v.id === id);
-      if (!video) return;
-
-      if (action === "storyboard") {
-        openStoryboard(id, target);
-      } else if (action === "tab") {
-        const plat = target.getAttribute("data-platform") || "instagram_reels";
-        state.platformByVideo[id] = plat;
-        const card = target.closest(".video-card");
-        if (card) {
-          card.querySelectorAll('.tab-btn[data-action="tab"]').forEach((btn) => {
-            const active = btn.getAttribute("data-platform") === plat;
-            btn.classList.toggle("is-active", active);
-            btn.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          const captionEl = card.querySelector(".caption-text bdi") || card.querySelector(".caption-text");
-          if (captionEl) {
-            captionEl.textContent = (video.captions && video.captions[plat]) || "";
-          }
-        }
-      } else if (action === "copy-caption") {
-        const plat = state.platformByVideo[id] || "instagram_reels";
-        const full = `${(video.captions && video.captions[plat]) || ""}\n\n${(video.hashtags || []).join(" ")}`;
-        copyText(full);
-      } else if (action === "copy-reply") {
-        const rk = target.getAttribute("data-reply");
-        copyText((video.hq10_voss_replies && video.hq10_voss_replies[rk]) || "");
-      } else if (action === "verdict") {
-        const chosen = target.getAttribute("data-verdict");
-        const current = getReview(id).status;
-        const nextStatus = current === chosen ? "pending" : chosen;
-        const card = target.closest(".video-card");
-        const ta = card ? card.querySelector(".note-input") : null;
-        const patch = { status: nextStatus };
-        if (ta && typeof ta.value === "string") {
-          patch.note = ta.value;
-        }
-        clearNoteTimer(id);
-        setReview(id, patch);
-        if (card) {
-          card.classList.toggle("is-approved", nextStatus === "approved");
-          card.classList.toggle("is-revision", nextStatus === "revision_requested");
-          card.querySelectorAll('.verdict-btn[data-action="verdict"]').forEach((btn) => {
-            const isSelected = btn.getAttribute("data-verdict") === nextStatus;
-            btn.classList.toggle("is-selected", isSelected);
-            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-          });
-        }
-        updateCardDeliveryUi(id, card);
-        sendFeedbackEvent(id, { cardEl: card, toast: true });
-      } else if (action === "save-note") {
-        const card = target.closest(".video-card");
-        const ta = card ? card.querySelector(".note-input") : null;
-        if (ta) {
-          clearNoteTimer(id);
-          setReview(id, { note: ta.value });
-          const counter = card ? card.querySelector(".char-counter") : null;
-          if (counter) {
-            const len = Math.min(NOTE_MAX_LEN, String(ta.value || "").length);
-            counter.textContent = `${len}/${NOTE_MAX_LEN}`;
-            counter.classList.toggle("is-near-limit", len >= 1800);
-          }
-          updateCardDeliveryUi(id, card);
-          sendFeedbackEvent(id, { cardEl: card, toast: true });
-        }
-      }
+      handleCardAction(e);
     });
 
-    grid.addEventListener("input", (e) => {
-      const ta = e.target.closest(".note-input");
-      if (!ta) return;
-      const id = ta.getAttribute("data-id");
-      if (!id) return;
-      const card = ta.closest(".video-card");
-      setReview(id, { note: ta.value });
-      const counter = (card && card.querySelector(".char-counter")) || document.getElementById(`chars-${id}`);
-      if (counter) {
-        const len = Math.min(NOTE_MAX_LEN, String(ta.value || "").length);
-        counter.textContent = `${len}/${NOTE_MAX_LEN}`;
-        counter.classList.toggle("is-near-limit", len >= 1800);
-      }
-      updateCardDeliveryUi(id, card);
-      clearNoteTimer(id);
-      noteDebounceTimers[id] = window.setTimeout(() => {
-        flushNoteIfDirty(id, card);
-      }, AUTO_SEND_DEBOUNCE_MS);
-    });
+    grid.addEventListener("input", handleNoteInput);
+    grid.addEventListener("focusout", handleNoteFocusOut);
 
-    grid.addEventListener("focusout", (e) => {
-      const ta = e.target.closest(".note-input");
-      if (!ta) return;
-      const id = ta.getAttribute("data-id");
-      if (!id) return;
-      const card = ta.closest(".video-card");
-      setReview(id, { note: ta.value });
-      flushNoteIfDirty(id, card);
-    });
+    // Live-sync timestamp marker label from <video> timeupdate (capture phase since timeupdate doesn't bubble)
+    grid.addEventListener(
+      "timeupdate",
+      (e) => {
+        const videoEl = e.target;
+        if (!videoEl || videoEl.tagName !== "VIDEO") return;
+        const card = videoEl.closest ? videoEl.closest(".video-card") : null;
+        if (!card) return;
+        const labelEl = card.querySelector(".ts-btn-label");
+        if (labelEl) {
+          labelEl.textContent = `${t("markTsPrefix")} ${formatTimestampLabel(videoEl.currentTime)}`;
+        }
+      },
+      true
+    );
+
+    const globalSection = document.getElementById("globalFeedbackSection");
+    if (globalSection) {
+      globalSection.addEventListener("click", handleCardAction);
+      globalSection.addEventListener("input", handleNoteInput);
+      globalSection.addEventListener("focusout", handleNoteFocusOut);
+    }
 
     if (typeof window.addEventListener === "function") {
       window.addEventListener("online", () => {
@@ -1396,6 +2347,7 @@
       renderFacts();
       renderFilters();
       renderVideos();
+      renderGlobalFeedbackCard();
       updateCounters();
       if (isSafeWebhookUrl(state.config.webhook_url) && readOutbox(safeStorage()).length > 0) {
         drainOutboxLive(false);
@@ -1416,8 +2368,17 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       OUTBOX_STORAGE_KEY,
+      GLOBAL_FEEDBACK_VIDEO_ID,
+      FEEDBACK_QUICK_TAGS,
+      GLOBAL_DIRECTION_TAGS,
+      MOOD_OPTIONS,
+      ASPECT_PILLARS,
+      NOTE_STARTERS,
+      filterVisibleVideos,
       sortVideosPlayableFirst,
       buildFeedbackEventPayload,
+      formatTimestampLabel,
+      supportsSpeechRecognition,
       enqueueOutboxEvent,
       flushOutboxEvents,
       isSafeMediaUrl,
