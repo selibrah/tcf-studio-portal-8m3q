@@ -8,6 +8,7 @@
       brandTitle: "Atelier TCF Canada",
       brandSub: "Espace privé de validation · tcf-canada.net",
       batchPill: "Lot #01 · 9 vidéos",
+      installStudio: "Installer le Studio",
       heroTitle: "Salle de revue du Lot #01",
       heroLead:
         "Parcourez les 9 vidéos organiques (Yassine, Coach Karim, Claire), copiez les légendes et réponses prêtes à l'emploi, puis validez ou laissez vos notes pour le montage.",
@@ -60,6 +61,7 @@
       brandTitle: "أستوديو TCF Canada",
       brandSub: "فضاء خاص للمراجعة · tcf-canada.net",
       batchPill: "الدفعة #01 · 9 فيديوهات",
+      installStudio: "تحميل السيستيم",
       heroTitle: "قاعة مراجعة الدفعة #01",
       heroLead:
         "راجع الفيديوهات التسعة ديال ياسين وكوتش كريم وكلير، نسخ النصوص والردود بضغطة وحدة، وعطي الموافقة أو ملاحظاتك على كل فيديو.",

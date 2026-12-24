@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "version": "1.0.0",
+  "filename": "station-tcf-canada-kit.zip",
+  "download_href": "station-tcf-canada-kit.zip",
+  "bytes": 2356163,
+  "size_mb": 2.25,
+  "sha256": "3f0a4a156a1f62ef13139ff9c91e746e733ffc0e32ce1e0d2bab6aae8cc49339",
+  "file_count": 51,
+  "password_protected": true,
+  "built_at_utc": "2026-12-24T03:21:50Z",
+  "modules": [
+    {
+      "id": "studio_core",
+      "label_fr": "Architecture isolée + 10 agents + 5 angles + 20 hooks",
+      "label_ar": "هيكلة معزولة + 10 وكلاء + 5 زوايا + 20 خطاف"
+    },
+    {
+      "id": "batch_01",
+      "label_fr": "Lot #01 complet (Yassine, Coach Karim, Claire · 9 scripts + paquet rendu)",
+      "label_ar": "الدفعة #01 كاملة (9 سكريبتات + باكيت الرندر)"
+    },
+    {
+      "id": "ffmpeg_engine",
+      "label_fr": "Moteur gratuit FFmpeg Law B (1.00x, -14 LUFS, sous-titres FR/AR BiDi)",
+      "label_ar": "محرك المونتاج المجاني FFmpeg (1.00x و -14 LUFS)"
+    },
+    {
+      "id": "flow_guard",
+      "label_fr": "Garde-fou Flow 4A isolé (port 19944) + lanceurs Mac/Windows",
+      "label_ar": "حماية Flow 4A المعزول (port 19944) + سكريبتات التشغيل"
+    },
+    {
+      "id": "portal_src",
+      "label_fr": "Code source du Portail de revue (FR / الدارجة)",
+      "label_ar": "كود بوابة المراجعة (FR / الدارجة)"
+    },
+    {
+      "id": "tests_linter",
+      "label_fr": "Linter & tests automatisés TCF-only",
+      "label_ar": "فحص واختبارات أوتوماتيكية نظيفة"
+    }
+  ],
+  "boot_prompt_fr": "Tu es mon assistant TCF Canada Organic Studio dans ce dossier.\nLis d'abord AGENTS.md, ops/worker.md et START_HERE_ANTIGRAVITY.md.\nExécute python3 scripts/compile_tcf_context.py, python3 scripts/tcf_arch_linter.py et python3 pipeline/check_flow_isolation.py.\nPrésente-moi l'état exact du Lot #01 (Yassine, Coach Karim, Claire), vérifie le paquet de rendu batches/batch_01/renders/TCF_B01_YASSINE_01/render_packet.json, et guide-moi étape par étape pour connecter mon compte Google Flow dédié sur le port 19944 sans jamais promettre de résultat, de visa ou de niveau C1 assuré ni modifier tcf-canada.net.",
+  "boot_prompt_ar": "نتا المساعد ديالي فـ TCF Canada Organic Studio داخل هاد المجلد.\nقرا أولا AGENTS.md و ops/worker.md و START_HERE_ANTIGRAVITY.md.\nشغّل python3 scripts/compile_tcf_context.py و python3 scripts/tcf_arch_linter.py و python3 pipeline/check_flow_isolation.py.\nوريني الحالة الحقيقية ديال الدفعة #01 (ياسين، كوتش كريم، كلير)، تأكد من ملف batches/batch_01/renders/TCF_B01_YASSINE_01/render_packet.json، ومشي معايا خطوة بخطوة باش نربط حساب Google Flow الخاص بي فـ port 19944 بلا ما نضمن لا فيزا لا نقطة وبلا ما نقيس tcf-canada.net."
+}

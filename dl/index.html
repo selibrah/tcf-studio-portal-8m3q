@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Installer le Studio — TCF Canada Organic Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="dl-body">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">TCF</span>
+        <div>
+          <p class="brand-title" data-i18n="brandTitle">Atelier TCF Canada</p>
+          <p class="brand-sub" data-i18n="brandSub">Kit autonome · Antigravity &amp; FFmpeg gratuit</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="../" class="topbar-dl-link topbar-dl-link--ghost" data-i18n="backToPortal">Revue Lot #01</a>
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">الدارجة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="dl-hero" aria-labelledby="dlHeading">
+      <div class="dl-hero-copy">
+        <p class="dl-kicker" data-i18n="kicker">Installation clé en main · $0.00</p>
+        <h1 id="dlHeading" class="hero-title" data-i18n="title">Installer TCF Canada Organic Studio</h1>
+        <p class="hero-lead" data-i18n="lead">
+          Téléchargez l'archive autonome et propre du studio (scripts Lot #01, moteur FFmpeg Law B gratuit, garde-fou Google Flow isolé port 19944 et tests automatisés) prête à ouvrir dans Antigravity sur macOS ou Windows.
+        </p>
+        <div class="dl-lock-notice" role="note">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <p data-i18n="passwordNotice">
+            Archive chiffrée — mot de passe transmis sur WhatsApp. Aucun mot de passe ni donnée privée n'est stocké sur ce portail public.
+          </p>
+        </div>
+      </div>
+
+      <aside class="dl-card" aria-label="Téléchargement du kit">
+        <div class="dl-card-head">
+          <strong data-i18n="cardTitle">Kit Client Complet</strong>
+          <span class="dl-version-pill" id="kitVersion" dir="ltr">v—</span>
+        </div>
+
+        <a id="downloadZipBtn" class="dl-primary-btn" href="station-tcf-canada-kit.zip" download aria-disabled="true">
+          <span data-i18n="downloadCta">Télécharger station-tcf-canada-kit.zip</span>
+        </a>
+
+        <div class="dl-meta-grid" dir="ltr">
+          <div class="dl-meta-item">
+            <span class="dl-meta-label" data-i18n="sizeLabel">Taille</span>
+            <span class="dl-meta-value" id="kitSize">—</span>
+          </div>
+          <div class="dl-meta-item">
+            <span class="dl-meta-label" data-i18n="filesLabel">Fichiers</span>
+            <span class="dl-meta-value" id="kitFiles">—</span>
+          </div>
+        </div>
+
+        <button type="button" class="sha-pill" id="copyShaBtn" dir="ltr" disabled>
+          <span class="sha-label">SHA-256</span>
+          <span class="sha-value" id="kitSha">—</span>
+          <span class="sha-copy-tag" data-i18n="copyBtn">Copier</span>
+        </button>
+
+        <p class="dl-meta-label" id="manifestStatus" data-i18n="loadingManifest">Chargement des informations de l'archive…</p>
+      </aside>
+    </section>
+
+    <section class="dl-section" aria-labelledby="stepsHeading">
+      <div class="dl-section-head">
+        <h2 id="stepsHeading" class="dl-section-title" data-i18n="stepsHeading">Mise en route en 4 étapes</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num" dir="ltr">1</span>
+          <div>
+            <h3 class="step-title" data-i18n="step1Title">Décompresser avec le mot de passe WhatsApp</h3>
+            <p class="step-desc" data-i18n="step1Desc">
+              Ouvrez l'archive téléchargée avec Utilitaire d'archive (macOS) ou l'Explorateur Windows, puis saisissez le mot de passe envoyé en privé sur WhatsApp.
+            </p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num" dir="ltr">2</span>
+          <div>
+            <h3 class="step-title" data-i18n="step2Title">Lancer le script de vérification</h3>
+            <p class="step-desc" data-i18n="step2Desc">
+              Vérifie Python 3.10+, Node.js, FFmpeg, Chrome, puis exécute le linter et les tests isolés du studio.
+            </p>
+            <code class="step-code">./setup.sh  ·  setup.bat</code>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num" dir="ltr">3</span>
+          <div>
+            <h3 class="step-title" data-i18n="step3Title">Ouvrir dans Antigravity &amp; coller le Boot Prompt</h3>
+            <p class="step-desc" data-i18n="step3Desc">
+              Ouvrez le dossier extrait dans Antigravity et collez le prompt ci-dessous pour charger instantanément l'état réel du Lot #01.
+            </p>
+          </div>
+        </article>
+        <article class="step-card">
+          <span class="step-num" dir="ltr">4</span>
+          <div>
+            <h3 class="step-title" data-i18n="step4Title">Connecter votre Google Flow isolé (port 19944)</h3>
+            <p class="step-desc" data-i18n="step4Desc">
+              Lancez le profil Chrome dédié et connectez votre propre compte Google Flow pour débloquer les rendus MP4 1080p.
+            </p>
+            <code class="step-code">./launch_flow_chrome.sh  ·  19944</code>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dl-section" aria-labelledby="promptHeading">
+      <div class="dl-section-head">
+        <h2 id="promptHeading" class="dl-section-title" data-i18n="promptHeading">Boot Prompt Antigravity (1 clic)</h2>
+        <button type="button" class="btn btn-accent" id="copyPromptBtn" data-i18n="copyPrompt">Copier le Boot Prompt</button>
+      </div>
+      <div class="prompt-box">
+        <pre class="prompt-pre" id="bootPromptText" dir="auto">—</pre>
+      </div>
+    </section>
+
+    <section class="dl-section" aria-labelledby="modulesHeading">
+      <div class="dl-section-head">
+        <h2 id="modulesHeading" class="dl-section-title" data-i18n="modulesHeading">Contenu vérifié du kit</h2>
+      </div>
+      <ul class="modules-list" id="modulesList"></ul>
+    </section>
+
+    <footer class="studio-footer">
+      <p data-i18n="complianceFooter">
+        Plateforme indépendante de préparation au TCF Canada — non affiliée à France Éducation international (FEI) ni à Immigration, Réfugiés et Citoyenneté Canada (IRCC). Aucun score, visa ou statut de résidence permanente n'est garanti.
+      </p>
+      <p class="footer-meta" dir="ltr">tcf-canada.net · WhatsApp +33 6 03 58 20 21 · noindex</p>
+    </footer>
+  </main>
+
+  <div class="toast dl-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="dl.js" defer></script>
+</body>
+</html>
