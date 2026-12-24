@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Atelier TCF Canada — Revue Lot #01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark" aria-hidden="true">TCF</span>
+        <div>
+          <p class="brand-title" data-i18n="brandTitle">Atelier TCF Canada</p>
+          <p class="brand-sub" data-i18n="brandSub">Espace privé de validation · tcf-canada.net</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="batch-pill" id="batchStatusPill" data-i18n="batchPill">Lot #01 · 9 vidéos</span>
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">الدارجة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-copy">
+        <h1 id="heroHeading" class="hero-title" data-i18n="heroTitle">Salle de revue du Lot #01</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Parcourez les 9 vidéos organiques (Yassine, Coach Karim, Claire), copiez les légendes et réponses prêtes à l'emploi, puis validez ou laissez vos notes pour le montage.
+        </p>
+      </div>
+      <div class="facts-strip" id="factsStrip" aria-label="Chiffres vérifiés tcf-canada.net"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filtres">
+      <div class="filter-group" id="personaFilters" role="group" aria-label="Filtrer par persona"></div>
+      <div class="filter-group filter-group--status" id="reviewFilters" role="group" aria-label="Filtrer par statut"></div>
+    </section>
+
+    <section class="notice-banner" id="renderNotice" role="status">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <p id="renderNoticeText" data-i18n="renderNotice">
+        État réel des médias : les 9 scripts, légendes et storyboards [A→B→C] sont prêts. Les rendus MP4 1080p démarreront dès la connexion du compte Google Flow dédié.
+      </p>
+    </section>
+
+    <section class="video-grid" id="videoGrid" aria-live="polite"></section>
+
+    <footer class="studio-footer">
+      <p data-i18n="complianceFooter">
+        Plateforme indépendante de préparation au TCF Canada — non affiliée à France Éducation international (FEI) ni à Immigration, Réfugiés et Citoyenneté Canada (IRCC). Aucun score, visa ou statut de résidence permanente n'est garanti.
+      </p>
+      <p class="footer-meta" dir="ltr">tcf-canada.net · WhatsApp +33 6 03 58 20 21 · noindex</p>
+    </footer>
+  </main>
+
+  <aside class="review-bar" aria-label="Barre de validation">
+    <div class="review-bar-inner">
+      <div class="review-counters" dir="ltr">
+        <span class="counter counter--approved">
+          <strong id="countApproved">0</strong>
+          <span data-i18n="counterApproved">Approuvées</span>
+        </span>
+        <span class="counter counter--revision">
+          <strong id="countRevision">0</strong>
+          <span data-i18n="counterRevision">Révisions</span>
+        </span>
+        <span class="counter counter--notes">
+          <strong id="countNotes">0</strong>
+          <span data-i18n="counterNotes">Notes</span>
+        </span>
+      </div>
+      <div class="review-actions">
+        <button type="button" class="btn btn-subtle" id="copySummaryBtn" data-i18n="copySummary">Copier le bilan</button>
+        <button type="button" class="btn btn-subtle" id="exportJsonBtn" data-i18n="exportJson">Exporter JSON</button>
+        <button type="button" class="btn btn-accent" id="sendWhatsappBtn" data-i18n="sendWhatsapp">Envoyer sur WhatsApp</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="storyboardModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="modalMeta"></p>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
