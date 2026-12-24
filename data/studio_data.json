@@ -504,11 +504,11 @@
       "title_ar": "ديجا فكندا: هدف +50 نقطة Entrée Express ($34.99 / شهرين)",
       "offer_focus": "$34.99 (2 mois) · Déjà au Canada",
       "target_duration_s": 34,
-      "status": "SCRIPT_READY_AWAITING_4A_FLOW_RENDER",
-      "video_url": null,
-      "download_url": null,
-      "law_c_verdict": "PENDING_RENDER",
-      "law_c_score": null,
+      "status": "LAW_C_SHIP_PUBLISHED",
+      "video_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
+      "download_url": "assets/videos/TCF_B01_CLAIRE_01.mp4",
+      "law_c_verdict": "SHIP",
+      "law_c_score": 90.67,
       "clips": {
         "clip_a_hook": {
           "duration_s": 6,
