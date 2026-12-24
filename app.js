@@ -117,8 +117,8 @@
     platformByVideo: {},
     data: null,
     config: {
-      studio_whatsapp_number: "33603582021",
-      studio_whatsapp_display: "+33 6 03 58 20 21",
+      studio_whatsapp_number: "",
+      client_sales_whatsapp: "+33 6 03 58 20 21",
       reviewer_label: "tcf-canada.net owner",
       webhook_url: null,
     },
@@ -214,6 +214,52 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function isSafeMediaUrl(url) {
+    if (typeof url !== "string") return false;
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+    if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
+    if (trimmed.startsWith("//")) return false;
+    if (/^https:\/\//i.test(trimmed)) return true;
+    if (
+      trimmed.startsWith("./") ||
+      trimmed.startsWith("assets/") ||
+      trimmed.startsWith("videos/") ||
+      trimmed.startsWith("/")
+    ) {
+      return !trimmed.includes(":");
+    }
+    return false;
+  }
+
+  function buildWhatsappUrl(rawNumber, message) {
+    const digits = String(rawNumber || "").replace(/[^\d]/g, "");
+    const encoded = encodeURIComponent(message);
+    return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+  }
+
+  function updateRenderNotice() {
+    const notice = document.getElementById("renderNotice");
+    const noticeText = document.getElementById("renderNoticeText");
+    if (!notice || !noticeText) return;
+    const videos = (state.data && Array.isArray(state.data.videos) ? state.data.videos : []);
+    const totalCount = videos.length;
+    const renderedCount = videos.filter((v) => isSafeMediaUrl(v.video_url)).length;
+    if (totalCount > 0 && renderedCount === totalCount) {
+      notice.hidden = true;
+      return;
+    }
+    notice.hidden = false;
+    if (renderedCount > 0) {
+      noticeText.textContent =
+        state.lang === "ar"
+          ? `${renderedCount}/${totalCount} فيديوهات 1080p واجدة — باقي الرندرات قيد الإعداد.`
+          : `${renderedCount}/${totalCount} vidéos 1080p prêtes — les rendus restants sont en cours.`;
+    } else {
+      noticeText.textContent = t("renderNotice");
+    }
   }
 
   function formatTime(iso) {
@@ -342,13 +388,16 @@
         const hashtags = (v.hashtags || []).join(" ");
         const title = state.lang === "ar" ? v.title_ar : v.title_fr;
         const angle = state.lang === "ar" ? v.angle_label_ar : v.angle_label_fr;
-        const isLive = Boolean(v.video_url);
+        const safeVideoUrl = isSafeMediaUrl(v.video_url) ? v.video_url.trim() : null;
+        const safeDownloadUrl = isSafeMediaUrl(v.download_url) ? v.download_url.trim() : null;
+        const safePosterUrl = isSafeMediaUrl(v.portal_ref_image) ? v.portal_ref_image.trim() : "";
+        const isLive = Boolean(safeVideoUrl);
 
         const stageMedia = isLive
           ? `<video class="stage-video" controls playsinline preload="metadata" poster="${escapeHtml(
-              v.portal_ref_image
-            )}" src="${escapeHtml(v.video_url)}"></video>`
-          : `<img class="stage-portrait" src="${escapeHtml(v.portal_ref_image)}" alt="${escapeHtml(
+              safePosterUrl
+            )}" src="${escapeHtml(safeVideoUrl)}"></video>`
+          : `<img class="stage-portrait" src="${escapeHtml(safePosterUrl)}" alt="${escapeHtml(
               v.persona_name
             )}" loading="lazy">`;
 
@@ -381,8 +430,8 @@
                   v.id
                 )}">${escapeHtml(t("openStoryboard"))}</button>
                 ${
-                  isLive && v.download_url
-                    ? `<a class="btn" href="${escapeHtml(v.download_url)}" download>${escapeHtml(
+                  isLive && safeDownloadUrl
+                    ? `<a class="btn" href="${escapeHtml(safeDownloadUrl)}" download>${escapeHtml(
                         t("downloadMp4")
                       )}</a>`
                     : ""
@@ -602,6 +651,7 @@
       btn.addEventListener("click", () => {
         state.lang = btn.getAttribute("data-lang") || "fr";
         applyStaticI18n();
+        updateRenderNotice();
         renderFacts();
         renderFilters();
         renderVideos();
@@ -636,8 +686,20 @@
       if (action === "storyboard") {
         openStoryboard(id, target);
       } else if (action === "tab") {
-        state.platformByVideo[id] = target.getAttribute("data-platform") || "instagram_reels";
-        renderVideos();
+        const plat = target.getAttribute("data-platform") || "instagram_reels";
+        state.platformByVideo[id] = plat;
+        const card = target.closest(".video-card");
+        if (card) {
+          card.querySelectorAll('.tab-btn[data-action="tab"]').forEach((btn) => {
+            const active = btn.getAttribute("data-platform") === plat;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          const captionEl = card.querySelector(".caption-text bdi") || card.querySelector(".caption-text");
+          if (captionEl) {
+            captionEl.textContent = (video.captions && video.captions[plat]) || "";
+          }
+        }
       } else if (action === "copy-caption") {
         const plat = state.platformByVideo[id] || "instagram_reels";
         const full = `${video.captions[plat]}\n\n${(video.hashtags || []).join(" ")}`;
@@ -648,14 +710,26 @@
       } else if (action === "verdict") {
         const chosen = target.getAttribute("data-verdict");
         const current = getReview(id).status;
-        setReview(id, { status: current === chosen ? "pending" : chosen });
-        renderVideos();
+        const nextStatus = current === chosen ? "pending" : chosen;
+        setReview(id, { status: nextStatus });
+        const card = target.closest(".video-card");
+        if (card) {
+          card.classList.toggle("is-approved", nextStatus === "approved");
+          card.classList.toggle("is-revision", nextStatus === "revision_requested");
+          card.querySelectorAll('.verdict-btn[data-action="verdict"]').forEach((btn) => {
+            const isSelected = btn.getAttribute("data-verdict") === nextStatus;
+            btn.classList.toggle("is-selected", isSelected);
+            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          });
+          const hint = card.querySelector(".saved-hint");
+          if (hint) hint.textContent = formatTime(getReview(id).updated_at);
+        }
       } else if (action === "save-note") {
-        const card = grid.querySelector(`[data-video-id="${id}"]`);
+        const card = target.closest(".video-card");
         const ta = card ? card.querySelector(".note-input") : null;
         if (ta) {
           setReview(id, { note: ta.value });
-          const hint = document.getElementById(`saved-${id}`);
+          const hint = card.querySelector(".saved-hint");
           if (hint) hint.textContent = formatTime(getReview(id).updated_at);
           showToast(t("savedPrefix"));
         }
@@ -668,7 +742,8 @@
       const id = ta.getAttribute("data-id");
       if (!id) return;
       setReview(id, { note: ta.value });
-      const hint = document.getElementById(`saved-${id}`);
+      const card = ta.closest(".video-card");
+      const hint = card ? card.querySelector(".saved-hint") : null;
       if (hint) hint.textContent = formatTime(getReview(id).updated_at);
     });
 
@@ -689,9 +764,8 @@
     document.getElementById("exportJsonBtn").addEventListener("click", handleExportJson);
 
     document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
-      const num = String(state.config.studio_whatsapp_number || "33603582021").replace(/[^\d]/g, "");
-      const text = encodeURIComponent(buildWhatsappSummaryText());
-      window.open(`https://wa.me/${num}?text=${text}`, "_blank", "noopener,noreferrer");
+      const url = buildWhatsappUrl(state.config.studio_whatsapp_number, buildWhatsappSummaryText());
+      window.open(url, "_blank", "noopener,noreferrer");
     });
   }
 
@@ -713,6 +787,7 @@
         }
       }
       applyStaticI18n();
+      updateRenderNotice();
       renderFacts();
       renderFilters();
       renderVideos();

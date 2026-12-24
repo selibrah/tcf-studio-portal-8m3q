@@ -3,8 +3,9 @@
   "studio": "station-tcf-canada",
   "brand_name": "tcf-canada.net",
   "site_url": "https://tcf-canada.net",
-  "studio_whatsapp_number": "33603582021",
-  "studio_whatsapp_display": "+33 6 03 58 20 21",
+  "studio_whatsapp_number": "",
+  "studio_whatsapp_note": "Soufiane can set his own studio WhatsApp digits here (e.g. '2126XXXXXXXX' or '1XXXXXXXXXX'); empty opens the WhatsApp contact picker safely.",
+  "client_sales_whatsapp": "+33 6 03 58 20 21",
   "default_language": "fr",
   "reviewer_label": "tcf-canada.net owner",
   "webhook_url": null
